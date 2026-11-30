@@ -112,10 +112,10 @@ export default function AdminShell({
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-100 text-slate-800">
       {/* Sidebar Admin (Sesuai Gambar 6.2 SD v1.1) */}
-      <aside className="w-full md:w-60 bg-[#0b2242] text-slate-100 flex flex-col justify-between shrink-0 border-b md:border-b-0 md:border-r border-[#163d73]">
+      <aside className="w-full md:w-60 bg-[#1E3AB0] text-slate-100 flex flex-col justify-between shrink-0 border-b md:border-b-0 md:border-r border-[#2d4fd6]">
         <div>
           {/* Brand Header */}
-          <div className="p-4 border-b border-[#163d73] flex items-center justify-between md:block">
+          <div className="p-4 border-b border-[#2d4fd6] flex items-center justify-between md:block">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-white p-0.5 border border-blue-900/60 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
                 <Image
@@ -146,7 +146,7 @@ export default function AdminShell({
           </div>
 
           {/* Admin Identity Strip */}
-          <div className="hidden md:flex items-center gap-2 px-4 py-2.5 bg-[#07162c] border-b border-[#163d73] text-[11px] text-blue-200">
+          <div className="hidden md:flex items-center gap-2 px-4 py-2.5 bg-[#14287a] border-b border-[#2d4fd6] text-[11px] text-blue-200">
             <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             <div className="truncate">
               <span className="text-slate-400">Login: </span>
@@ -167,7 +167,7 @@ export default function AdminShell({
                   className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors shrink-0 ${
                     isActive
                       ? 'bg-amber-400 text-slate-950 font-bold shadow-2xs'
-                      : 'text-blue-100 hover:bg-[#133666] hover:text-white'
+                      : 'text-blue-100 hover:bg-[#2949cf] hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -178,7 +178,7 @@ export default function AdminShell({
                     className={`hidden md:inline text-[10px] font-mono px-1.5 py-0.5 rounded ${
                       isActive
                         ? 'bg-amber-500/30 text-slate-950 font-bold'
-                        : 'text-blue-300/70 bg-[#07162c]/60'
+                        : 'text-blue-300/70 bg-[#14287a]/60'
                     }`}
                   >
                     {item.ui}
@@ -190,10 +190,10 @@ export default function AdminShell({
         </div>
 
         {/* Bottom Actions (Desktop) */}
-        <div className="hidden md:block p-3 border-t border-[#163d73] space-y-1.5">
+        <div className="hidden md:block p-3 border-t border-[#2d4fd6] space-y-1.5">
           <button
             onClick={() => setManualOpen(true)}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-medium text-amber-300 bg-[#133666]/80 hover:bg-[#133666] border border-[#21579e] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-medium text-amber-300 bg-[#2949cf]/80 hover:bg-[#2949cf] border border-[#3b5ee6] transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
               <BookOpen className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export default function AdminShell({
           </button>
           <Link
             href="/"
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] text-blue-200 hover:bg-[#133666] hover:text-white transition-colors"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] text-blue-200 hover:bg-[#2949cf] hover:text-white transition-colors"
           >
             <span>Lihat Portal Publik</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -238,7 +238,7 @@ export default function AdminShell({
             <FontSizeControl variant="light" />
             <button
               onClick={() => setManualOpen(true)}
-              className="md:hidden inline-flex items-center gap-1.5 bg-[#0b2242] text-amber-300 font-semibold text-xs px-3 py-2 rounded-xl cursor-pointer"
+              className="md:hidden inline-flex items-center gap-1.5 bg-[#1E3AB0] text-amber-300 font-semibold text-xs px-3 py-2 rounded-xl cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
               <span>Panduan Staf</span>
@@ -257,7 +257,7 @@ export default function AdminShell({
       {manualOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-xs">
-            <div className="bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-center justify-between">
+            <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
                   Dokumentasi Operasional (NF-04 &bull; TC-31)
@@ -268,7 +268,7 @@ export default function AdminShell({
               </div>
               <button
                 onClick={() => setManualOpen(false)}
-                className="p-1.5 rounded-lg bg-[#133666] hover:bg-[#1c4b8c] text-blue-200 cursor-pointer"
+                className="p-1.5 rounded-lg bg-[#2949cf] hover:bg-[#1c4b8c] text-blue-200 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -302,7 +302,7 @@ export default function AdminShell({
               </span>
               <button
                 onClick={() => setManualOpen(false)}
-                className="bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-bold px-4 py-2 rounded-xl cursor-pointer"
+                className="bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-bold px-4 py-2 rounded-xl cursor-pointer"
               >
                 Tutup Panduan
               </button>

@@ -42,10 +42,10 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#07162c] via-[#0b2242] to-[#11315e] flex flex-col justify-center items-center p-4">
+    <div className="min-h-screen bg-gradient-to-b from-[#14287a] via-[#1E3AB0] to-[#172e8f] flex flex-col justify-center items-center p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         {/* Top Banner */}
-        <div className="bg-[#0b2242] text-white p-6 text-center border-b border-[#163d73] space-y-2">
+        <div className="bg-[#1E3AB0] text-white p-6 text-center border-b border-[#2d4fd6] space-y-2">
           <div className="w-12 h-12 rounded-xl bg-white p-1 border border-blue-900/60 shadow-md flex items-center justify-center mx-auto overflow-hidden">
             <Image
               src="/images/logo-darunnisa.jpg"
@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
             />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-[#133666] border border-[#21579e] px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-[#2949cf] border border-[#3b5ee6] px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
               <ShieldCheck className="w-3 h-3" />
               <span>UI-06 &bull; Modul M1.1</span>
             </div>

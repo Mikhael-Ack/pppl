@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#051020] text-slate-300 border-t border-[#112d55]">
+    <footer className="bg-[#112266] text-slate-300 border-t border-[#2644bd]">
       <div className="max-w-7xl mx-auto px-4 py-12 md:py-16 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
           {/* Kolom 1: Profil & Izin */}
@@ -24,18 +24,19 @@ export default function Footer() {
                 <div className="text-[10px] text-blue-200/75">Yayasan Darunnisa &bull; Sejak 1991</div>
               </div>
             </div>
-            <p className="text-slate-400 leading-relaxed text-[11px]">
-              PT Darunnisa Wisata Barokah (Yayasan Darunnisa). Penyelenggara perjalanan Umrah berafiliasi konsorsium KBIH dan Haji Khusus resmi izin Kementerian Agama RI.
+            <p className="text-blue-100/80 leading-relaxed text-[11px]">
+              PT Darunnisa Wisata Barokah (Yayasan Darunnisa). Penyelenggara perjalanan Umrah (PPIU) dan Haji Khusus (PIHK) resmi berizin Kementerian Agama RI sejak 1991.
             </p>
-            <div className="text-[10px] text-amber-300 font-mono">
-              PPIU U.412/2021 &bull; PIHK 912/2023
+            <div className="text-[10px] text-amber-300 font-mono leading-relaxed">
+              PPIU 9120204920726-0001<br />
+              PIHK 12680004727420003
             </div>
           </div>
 
           {/* Kolom 2: Navigasi Program */}
           <div className="space-y-2.5">
             <h4 className="font-semibold text-white text-xs uppercase tracking-wider">Layanan &amp; Program</h4>
-            <ul className="space-y-2 text-slate-400 text-[11px]">
+            <ul className="space-y-2 text-blue-100/80 text-[11px]">
               <li>
                 <Link href="/#jadwal" className="hover:text-amber-300 transition-colors">
                   Katalog Umrah &amp; Haji
@@ -67,22 +68,35 @@ export default function Footer() {
           {/* Kolom 3: Kontak Operasional */}
           <div className="space-y-2.5">
             <h4 className="font-semibold text-white text-xs uppercase tracking-wider">Kantor Operasional</h4>
-            <div className="space-y-2 text-slate-400 text-[11px]">
+            <div className="space-y-2 text-blue-100/80 text-[11px]">
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
-                <span>Gedung Yayasan Darunnisa, Jl. Pemuda Raya No. 45, Rawamangun, Jakarta Timur</span>
+                <span>Kantor Yayasan Darunnisa, Jl. Legoso Raya No.21, Pisangan, Kec. Ciputat Tim., Kota Tangerang Selatan, Banten 15419</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span>0812-3456-7890 / 021-4786-9901</span>
+                <span>(021)7410106 / WA: 0813-1042-2942</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span>operasional@darunnisatravel.id</span>
+                <span>ydarunnisa@gmail.com</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                <span>Senin &ndash; Sabtu: 08:30 &ndash; 17:00 WIB</span>
+              <div className="flex items-start gap-2">
+                <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                <span>
+                  Senin &ndash; Jum&apos;at: 09:00 &ndash; 17:00 WIB<br />
+                  Sabtu: 09:00 &ndash; 15:00 WIB
+                </span>
+              </div>
+              <div className="pt-1">
+                <a
+                  href="https://instagram.com/kbihu.darunnisa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-300 hover:text-white font-semibold transition-colors"
+                >
+                  Instagram: @kbihu.darunnisa
+                </a>
               </div>
             </div>
           </div>
@@ -97,7 +111,7 @@ export default function Footer() {
         </div>
 
         {/* Baris Hak Cipta */}
-        <div className="pt-6 border-t border-[#112d55] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+        <div className="pt-6 border-t border-[#2644bd] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
           <div>
             &copy; 2026 Yayasan Darunnisa (PT Darunnisa Wisata Barokah). Seluruh hak cipta dilindungi.
           </div>

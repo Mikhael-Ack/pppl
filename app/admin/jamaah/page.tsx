@@ -221,7 +221,7 @@ export default function AdminJamaahPage() {
           </div>
           <button
             type="submit"
-            className="bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-bold px-5 py-2 rounded-xl transition-colors cursor-pointer"
+            className="bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-bold px-5 py-2 rounded-xl transition-colors cursor-pointer"
           >
             Cari
           </button>
@@ -282,7 +282,7 @@ export default function AdminJamaahPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#0b2242] text-white border-b border-[#163d73]">
+              <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                 <th className="py-3.5 px-4 font-semibold">No. Jamaah</th>
                 <th className="py-3.5 px-4 font-semibold">Nama</th>
                 <th className="py-3.5 px-4 font-semibold">Berangkat</th>
@@ -526,7 +526,7 @@ export default function AdminJamaahPage() {
                                   </Link>
                                   <Link
                                     href={`/admin/jamaah/form?id_jamaah=${j.id_jamaah}`}
-                                    className="inline-flex items-center gap-1.5 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors"
+                                    className="inline-flex items-center gap-1.5 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
                                     <span>Ubah (UI-10)</span>
@@ -573,7 +573,7 @@ export default function AdminJamaahPage() {
       {batalTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-center justify-between">
+            <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
                   Konfirmasi Pembatalan (M6.1 &bull; UI-09)

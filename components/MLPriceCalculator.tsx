@@ -5,19 +5,22 @@ import Link from 'next/link';
 import { formatRupiah } from '@/utils/formatters';
 
 export default function MLPriceCalculator() {
-  const [musimMultiplier, setMusimMultiplier] = useState<number>(1.0);
-  const [baseHotelPrice, setBaseHotelPrice] = useState<number>(29500000);
+  const [musimAddon, setMusimAddon] = useState<number>(0);
+  const [baseHotelPrice, setBaseHotelPrice] = useState<number>(29000000);
   const [roomAddon, setRoomAddon] = useState<number>(0);
   const [flightAddon, setFlightAddon] = useState<number>(1500000);
 
-  const estimatedTotal = Math.round((baseHotelPrice + roomAddon + flightAddon) * musimMultiplier);
+  // Awal Musim (Okt–Nov), Hotel Bintang 4 (29.0jt), Quad (0), Direct (+1.5jt) = Rp 30.500.000
+  // Pertengahan Musim (Jan–Feb), Hotel Bintang 4, Quad, Direct (+1.0jt) = Rp 31.500.000
+  // Ramadhan / Peak Season (+7.5jt) = Rp 38.000.000
+  const estimatedTotal = Math.round(baseHotelPrice + roomAddon + flightAddon + musimAddon);
   const saving12Months = Math.round(estimatedTotal / 12);
 
   const getSeasonDescription = () => {
-    if (musimMultiplier >= 1.5) return 'Puncak Ramadhan (Tarif hotel Makkah & Madinah naik hingga 55%)';
-    if (musimMultiplier > 1.1) return 'Musim Liburan Sekolah & Akhir Tahun (+15%)';
-    if (musimMultiplier < 1.0) return 'Musim Hemat / Awal Tahun (-5%)';
-    return 'Tarif Musim Reguler Standar';
+    if (musimAddon >= 7500000) return 'Ramadhan / Peak Season (Tarif dasar Bintang 4 Quad Direct: Rp 38.000.000)';
+    if (musimAddon >= 4000000) return 'Musim Libur Akhir Tahun / Desember';
+    if (musimAddon >= 1000000) return 'Pertengahan Musim Jan–Feb (Tarif dasar Bintang 4 Quad Direct: Rp 31.500.000)';
+    return 'Awal Musim Okt–Nov (Tarif dasar Bintang 4 Quad Direct: Rp 30.500.000)';
   };
 
   return (
@@ -41,15 +44,14 @@ export default function MLPriceCalculator() {
             <div>
               <label className="block text-[11px] font-medium text-slate-600 mb-1">Pilihan Musim Keberangkatan</label>
               <select
-                value={musimMultiplier}
-                onChange={(e) => setMusimMultiplier(Number(e.target.value))}
+                value={musimAddon}
+                onChange={(e) => setMusimAddon(Number(e.target.value))}
                 className="w-full text-xs border border-slate-200 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:outline-blue-800"
               >
-                <option value={1.0}>Awal Musim (Okt - Nov)</option>
-                <option value={1.15}>Libur Akhir Tahun (Desember)</option>
-                <option value={0.95}>Low Season (Januari - Februari)</option>
-                <option value={1.55}>Bulan Suci Ramadhan</option>
-                <option value={1.05}>Syawal Pasca Lebaran</option>
+                <option value={0}>Awal Musim (Okt - Nov)</option>
+                <option value={1000000}>Pertengahan Musim (Jan - Feb)</option>
+                <option value={4250000}>Libur Akhir Tahun (Desember)</option>
+                <option value={7500000}>Ramadhan / Peak Season</option>
               </select>
             </div>
 
@@ -60,9 +62,9 @@ export default function MLPriceCalculator() {
                 onChange={(e) => setBaseHotelPrice(Number(e.target.value))}
                 className="w-full text-xs border border-slate-200 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:outline-blue-800"
               >
-                <option value={26000000}>Bintang 3 (Jarak 300–400m)</option>
-                <option value={29500000}>Bintang 4 (Jarak 150–250m)</option>
-                <option value={34000000}>Bintang 5 (Pelataran Ring 1)</option>
+                <option value={26000000}>Bintang 3 (Ekonomis)</option>
+                <option value={29000000}>Bintang 4 (Standar Nyaman)</option>
+                <option value={36500000}>Bintang 5 (Pelataran Utama)</option>
               </select>
             </div>
           </div>
@@ -76,8 +78,8 @@ export default function MLPriceCalculator() {
                 className="w-full text-xs border border-slate-200 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:outline-blue-800"
               >
                 <option value={0}>Quad (Ber-4 sekamar)</option>
-                <option value={2000000}>Triple (Ber-3 sekamar)</option>
-                <option value={4000000}>Double (Ber-2 sekamar / Pasutri)</option>
+                <option value={2250000}>Triple (Ber-3 sekamar)</option>
+                <option value={4500000}>Double (Ber-2 sekamar / Pasutri)</option>
               </select>
             </div>
 
@@ -89,7 +91,7 @@ export default function MLPriceCalculator() {
                 className="w-full text-xs border border-slate-200 rounded-lg p-2.5 bg-slate-50 focus:bg-white focus:outline-blue-800"
               >
                 <option value={1500000}>Direct (Garuda / Saudia)</option>
-                <option value={0}>Transit (Emirates / Oman Air)</option>
+                <option value={0}>Transit (Qatar / Etihad / Royal Brunei)</option>
               </select>
             </div>
           </div>
@@ -100,7 +102,7 @@ export default function MLPriceCalculator() {
         </div>
 
         {/* Output Panel */}
-        <div className="lg:col-span-5 bg-[#0b2242] text-white rounded-xl p-6 flex flex-col justify-between space-y-5 border border-[#163d73]">
+        <div className="lg:col-span-5 bg-[#1E3AB0] text-white rounded-xl p-6 flex flex-col justify-between space-y-5 border border-[#2d4fd6]">
           <div className="space-y-3">
             <span className="text-[11px] uppercase tracking-wider text-blue-200 font-semibold block">
               Estimasi Total Per Orang
@@ -110,7 +112,7 @@ export default function MLPriceCalculator() {
               {formatRupiah(estimatedTotal)}
             </div>
 
-            <div className="bg-[#133666] rounded-lg p-3 text-xs border border-[#21579e] space-y-1">
+            <div className="bg-[#2949cf] rounded-lg p-3 text-xs border border-[#3b5ee6] space-y-1">
               <div className="flex justify-between items-center text-blue-100">
                 <span>Rekomendasi Tabungan:</span>
                 <strong className="text-white font-mono tabular-nums">{formatRupiah(saving12Months)}/bln</strong>

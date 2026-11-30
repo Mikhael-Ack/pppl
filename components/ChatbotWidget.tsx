@@ -103,7 +103,7 @@ export default function ChatbotWidget({
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-[#0b2242] hover:bg-[#133666] text-amber-300 px-3.5 py-3 rounded-full shadow-2xl border border-amber-400/50 flex items-center gap-2 cursor-pointer transition-all hover:scale-105"
+          className="bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 px-3.5 py-3 rounded-full shadow-2xl border border-amber-400/50 flex items-center gap-2 cursor-pointer transition-all hover:scale-105"
           aria-label="Ada pertanyaan? Tanya AI"
         >
           <Bot className="w-5 h-5 text-amber-300 animate-bounce shrink-0" />
@@ -120,9 +120,9 @@ export default function ChatbotWidget({
       {isOpen && (
         <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-80 sm:w-96 flex flex-col h-[480px] overflow-hidden animate-fadeIn">
           {/* Header */}
-          <div className="bg-[#0b2242] text-white p-3.5 border-b border-[#163d73] flex items-center justify-between">
+          <div className="bg-[#1E3AB0] text-white p-3.5 border-b border-[#2d4fd6] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#133666] border border-[#21579e] flex items-center justify-center text-amber-300">
+              <div className="w-8 h-8 rounded-lg bg-[#2949cf] border border-[#3b5ee6] flex items-center justify-center text-amber-300">
                 <Bot className="w-4 h-4" />
               </div>
               <div>
@@ -154,14 +154,14 @@ export default function ChatbotWidget({
                 }`}
               >
                 {m.sender === 'bot' && (
-                  <div className="w-6 h-6 rounded-full bg-[#0b2242] text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-bold">
+                  <div className="w-6 h-6 rounded-full bg-[#1E3AB0] text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-bold">
                     AI
                   </div>
                 )}
                 <div
                   className={`p-3 rounded-2xl max-w-[84%] leading-relaxed space-y-2 ${
                     m.sender === 'user'
-                      ? 'bg-[#0b2242] text-white rounded-tr-xs'
+                      ? 'bg-[#1E3AB0] text-white rounded-tr-xs'
                       : m.isFallback
                       ? 'bg-amber-50 text-slate-900 border border-amber-300 rounded-tl-xs'
                       : 'bg-white text-slate-800 border border-slate-200 shadow-2xs rounded-tl-xs'
@@ -178,7 +178,7 @@ export default function ChatbotWidget({
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 bg-[#0b2242] text-amber-300 font-semibold px-2.5 py-1 rounded-lg text-[10px]"
+                        className="inline-flex items-center gap-1 bg-[#1E3AB0] text-amber-300 font-semibold px-2.5 py-1 rounded-lg text-[10px]"
                       >
                         <Phone className="w-3 h-3" />
                         <span>Hubungi Staf WA</span>
@@ -204,7 +204,7 @@ export default function ChatbotWidget({
 
             {loading && (
               <div className="flex gap-2 justify-start">
-                <div className="w-6 h-6 rounded-full bg-[#0b2242] text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-bold">
+                <div className="w-6 h-6 rounded-full bg-[#1E3AB0] text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-bold">
                   AI
                 </div>
                 <div className="p-2.5 rounded-2xl bg-white text-slate-500 border border-slate-200 text-[11px] italic">

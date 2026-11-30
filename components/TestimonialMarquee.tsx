@@ -51,7 +51,7 @@ export default function TestimonialMarquee() {
   const row2 = [...REVIEWS_ROW_2, ...REVIEWS_ROW_2];
 
   return (
-    <section className="py-16 bg-[#081b36] text-slate-100 overflow-hidden relative border-t border-[#163d73]">
+    <section className="py-16 bg-[#081b36] text-slate-100 overflow-hidden relative border-t border-[#2d4fd6]">
       <div className="max-w-7xl mx-auto px-4 mb-8 text-center space-y-1">
         <span className="text-xs font-semibold text-amber-300 uppercase tracking-wider block">
           Ulasan Jemaah
@@ -72,7 +72,7 @@ export default function TestimonialMarquee() {
             {row1.map((item, idx) => (
               <div
                 key={idx}
-                className="w-80 sm:w-96 bg-[#0f2b52] hover:bg-[#143769] border border-[#1d4c8c] rounded-xl p-4.5 transition-colors shrink-0 flex flex-col justify-between space-y-3"
+                className="w-80 sm:w-96 bg-[#0f2b52] hover:bg-[#143769] border border-[#3658de] rounded-xl p-4.5 transition-colors shrink-0 flex flex-col justify-between space-y-3"
               >
                 <div className="flex items-center gap-1 text-amber-300">
                   {[...Array(5)].map((_, i) => (
@@ -97,7 +97,7 @@ export default function TestimonialMarquee() {
             {row2.map((item, idx) => (
               <div
                 key={idx}
-                className="w-80 sm:w-96 bg-[#0f2b52] hover:bg-[#143769] border border-[#1d4c8c] rounded-xl p-4.5 transition-colors shrink-0 flex flex-col justify-between space-y-3"
+                className="w-80 sm:w-96 bg-[#0f2b52] hover:bg-[#143769] border border-[#3658de] rounded-xl p-4.5 transition-colors shrink-0 flex flex-col justify-between space-y-3"
               >
                 <div className="flex items-center gap-1 text-amber-300">
                   {[...Array(5)].map((_, i) => (

@@ -11,22 +11,22 @@ interface NavbarProps {
 
 export default function Navbar({ onOpenRegister }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-50 bg-[#0b2242] border-b border-[#163d73] text-slate-100">
+    <header className="sticky top-0 z-50 bg-[#1E3AB0] border-b border-[#2d4fd6] text-slate-100">
       {/* Top Banner Legalitas Resmi */}
-      <div className="bg-[#07162c] text-blue-200/90 text-xs py-1.5 px-3 sm:px-4 border-b border-blue-950/80 pt-[max(0.375rem,env(safe-area-inset-top))]">
+      <div className="bg-[#14287a] text-blue-200/90 text-xs py-1.5 px-3 sm:px-4 border-b border-blue-950/80 pt-[max(0.375rem,env(safe-area-inset-top))]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-[11px] sm:text-xs">
           <div className="flex items-center gap-2 mx-auto sm:mx-0">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 animate-pulse"></span>
             <span className="font-medium tracking-tight whitespace-nowrap">
-              Izin Kemenag RI: <strong className="text-amber-300 font-semibold">PPIU U.412/2021</strong> &bull; <strong className="text-amber-300 font-semibold">PIHK 912/2023</strong>
+              Izin Kemenag RI: <strong className="text-amber-300 font-semibold">PPIU 9120204920726-0001</strong> &bull; <strong className="text-amber-300 font-semibold">PIHK 12680004727420003</strong>
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-blue-200/80 shrink-0">
-            <span>Yayasan Darunnisa &bull; Afiliasi KBIH</span>
+            <span>Yayasan Darunnisa &bull; Berdiri sejak 1991</span>
             <span className="text-blue-900">•</span>
-            <a href="tel:081234567890" className="flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors">
+            <a href="tel:081310422942" className="flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors">
               <Phone className="w-3 h-3 text-amber-300" />
-              <span>0812-3456-7890</span>
+              <span>0813-1042-2942</span>
             </a>
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
           </div>
           <Link
             href="/tracking"
-            className="whitespace-nowrap text-xs font-medium text-blue-100 hover:text-white bg-[#133666] hover:bg-[#1a4785] border border-[#1f5296] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg transition-colors"
+            className="whitespace-nowrap text-xs font-medium text-blue-100 hover:text-white bg-[#2949cf] hover:bg-[#3256e0] border border-[#3b5ee6] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg transition-colors"
           >
             Lacak Pengajuan
           </Link>

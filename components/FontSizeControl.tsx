@@ -46,7 +46,7 @@ export default function FontSizeControl({
     <div
       className={`inline-flex items-center gap-1 rounded-lg border px-1.5 py-1 text-[11px] ${
         isDark
-          ? 'bg-[#133666] border-[#1f5296] text-blue-100'
+          ? 'bg-[#2949cf] border-[#3b5ee6] text-blue-100'
           : 'bg-slate-100 border-slate-200 text-slate-700'
       }`}
       title="Atur Ukuran Huruf (Font Size)"
@@ -59,7 +59,7 @@ export default function FontSizeControl({
           scale === 'normal'
             ? 'bg-amber-400 text-slate-950'
             : isDark
-            ? 'hover:bg-[#1a4785] text-blue-100'
+            ? 'hover:bg-[#3256e0] text-blue-100'
             : 'hover:bg-slate-200 text-slate-700'
         }`}
         title="Ukuran Huruf Standar"
@@ -73,7 +73,7 @@ export default function FontSizeControl({
           scale === 'large'
             ? 'bg-amber-400 text-slate-950'
             : isDark
-            ? 'hover:bg-[#1a4785] text-blue-100'
+            ? 'hover:bg-[#3256e0] text-blue-100'
             : 'hover:bg-slate-200 text-slate-700'
         }`}
         title="Ukuran Huruf Besar"
@@ -87,7 +87,7 @@ export default function FontSizeControl({
           scale === 'xlarge'
             ? 'bg-amber-400 text-slate-950'
             : isDark
-            ? 'hover:bg-[#1a4785] text-blue-100'
+            ? 'hover:bg-[#3256e0] text-blue-100'
             : 'hover:bg-slate-200 text-slate-700'
         }`}
         title="Ukuran Huruf Ekstra Besar"

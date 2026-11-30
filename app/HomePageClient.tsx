@@ -50,9 +50,9 @@ export default function HomePageClient({ initialPackages }: HomePageClientProps)
 
         {/* Quick CTA Banner for Registration (UI-03 Anchor) */}
         <section id="daftar" className="max-w-7xl mx-auto px-4 py-8">
-          <div className="bg-gradient-to-r from-[#0b2242] to-[#13386b] rounded-2xl p-6 sm:p-8 text-white border border-[#1f5296] flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+          <div className="bg-gradient-to-r from-[#1E3AB0] to-[#2949cf] rounded-2xl p-6 sm:p-8 text-white border border-[#3b5ee6] flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
             <div className="space-y-2 text-center md:text-left">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-[#133666] border border-[#235ca6] px-3 py-0.5 rounded-full uppercase">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-[#2949cf] border border-[#4366eb] px-3 py-0.5 rounded-full uppercase">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Pendaftaran Awal Bebas Ribet (UI-03)</span>
               </div>

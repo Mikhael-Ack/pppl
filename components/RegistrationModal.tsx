@@ -100,9 +100,9 @@ export default function RegistrationModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
       <div className="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
         {/* Header */}
-        <div className="sticky top-0 bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-start justify-between gap-4 z-10">
+        <div className="sticky top-0 bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-start justify-between gap-4 z-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-[#133666] border border-[#21579e] px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-[#2949cf] border border-[#3b5ee6] px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
               <span>Formulir Daring (UI-03)</span>
               <span>&bull;</span>
               <span>Yayasan Darunnisa</span>
@@ -155,7 +155,7 @@ export default function RegistrationModal({
               </Link>
               <button
                 onClick={handleReset}
-                className="w-full bg-[#0b2242] hover:bg-[#133666] text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors cursor-pointer"
+                className="w-full bg-[#1E3AB0] hover:bg-[#2949cf] text-white font-semibold text-xs py-3 px-4 rounded-xl transition-colors cursor-pointer"
               >
                 Kembali ke Beranda
               </button>

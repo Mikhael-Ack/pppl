@@ -126,7 +126,7 @@ export default function MLMatcher({
               step={1}
               value={budgetJuta}
               onChange={(e) => setBudgetJuta(Number(e.target.value))}
-              className="w-full accent-[#0b2242] h-1.5 bg-slate-200 rounded cursor-pointer"
+              className="w-full accent-[#1E3AB0] h-1.5 bg-slate-200 rounded cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
               <span>Rp 25 jt</span>
@@ -218,7 +218,7 @@ export default function MLMatcher({
           <button
             type="button"
             onClick={handleCariRekomendasi}
-            className="w-full bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-bold py-2.5 rounded-xl text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-2xs"
+            className="w-full bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-bold py-2.5 rounded-xl text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-2xs"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Cari Rekomendasi</span>
@@ -280,7 +280,7 @@ export default function MLMatcher({
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="inline-block bg-[#0b2242] text-amber-300 font-mono font-bold text-xs px-2.5 py-1 rounded-lg">
+                      <span className="inline-block bg-[#1E3AB0] text-amber-300 font-mono font-bold text-xs px-2.5 py-1 rounded-lg">
                         Skor {item.skor_persen}%
                       </span>
                     </div>

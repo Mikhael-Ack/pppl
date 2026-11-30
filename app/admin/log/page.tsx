@@ -144,7 +144,7 @@ export default function AdminLogPage() {
         <div className="flex items-center gap-2">
           <button
             onClick={loadAll}
-            className="inline-flex items-center gap-1.5 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-bold text-xs px-3.5 py-2 rounded-xl cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Muat Ulang</span>
@@ -200,7 +200,7 @@ export default function AdminLogPage() {
           onClick={() => setActiveTab('logs')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'logs'
-              ? 'bg-[#0b2242] text-amber-300'
+              ? 'bg-[#1E3AB0] text-amber-300'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -211,7 +211,7 @@ export default function AdminLogPage() {
           onClick={() => setActiveTab('accounts')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'accounts'
-              ? 'bg-[#0b2242] text-amber-300'
+              ? 'bg-[#1E3AB0] text-amber-300'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -255,7 +255,7 @@ export default function AdminLogPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#0b2242] text-white border-b border-[#163d73]">
+                  <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                     <th className="py-3.5 px-4 font-semibold">Waktu</th>
                     <th className="py-3.5 px-4 font-semibold">Admin</th>
                     <th className="py-3.5 px-4 font-semibold">Modul</th>
@@ -388,7 +388,7 @@ export default function AdminLogPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#0b2242] text-white border-b border-[#163d73]">
+                  <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                     <th className="py-3.5 px-4 font-semibold">ID</th>
                     <th className="py-3.5 px-4 font-semibold">Username</th>
                     <th className="py-3.5 px-4 font-semibold">Nama Lengkap Staf</th>

@@ -197,7 +197,7 @@ export default function AdminPengajuanPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#0b2242] text-white border-b border-[#163d73]">
+              <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                 <th className="py-3.5 px-4 font-semibold">Kode</th>
                 <th className="py-3.5 px-4 font-semibold">Nama Calon Jamaah</th>
                 <th className="py-3.5 px-4 font-semibold">No. HP</th>
@@ -346,7 +346,7 @@ export default function AdminPengajuanPage() {
       {rejectTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div className="bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-center justify-between">
+            <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
                   Konfirmasi Penolakan (M3.2 &bull; UI-08)
@@ -415,7 +415,7 @@ export default function AdminPengajuanPage() {
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden text-xs">
-            <div className="bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-center justify-between">
+            <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <h3 className="text-sm font-bold">Hapus Pengajuan Masuk</h3>
               <button
                 onClick={() => setDeleteTarget(null)}

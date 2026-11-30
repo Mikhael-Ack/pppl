@@ -198,7 +198,7 @@ export default function AdminPembayaranPage() {
             </button>
             <Link
               href="/admin/jamaah"
-              className="inline-flex items-center gap-1.5 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition-colors"
+              className="inline-flex items-center gap-1.5 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition-colors"
             >
               <User className="w-3.5 h-3.5" />
               <span>Data Jamaah (UI-09)</span>
@@ -309,7 +309,7 @@ export default function AdminPembayaranPage() {
 
             {/* Tabel Riwayat Pembayaran (M8.2) */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-              <div className="bg-[#0b2242] text-white px-5 py-3.5 flex items-center justify-between">
+              <div className="bg-[#1E3AB0] text-white px-5 py-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold">
                   <Receipt className="w-4 h-4 text-amber-300" />
                   <span>Riwayat Pembayaran</span>
@@ -509,24 +509,28 @@ export default function AdminPembayaranPage() {
         (keb?.tahun
           ? `${keb.tahun}-${String(keb.bulan || 6).padStart(2, '0')}-01`
           : null);
+      const noDp = (j.total_dibayar || 0) === 0;
+      const offsetDays = noDp ? 30 : 14; // DP: Maks H-30, Pelunasan: Maks H-14
+      const labelTenggat = noDp ? 'DP (H-30)' : 'Pelunasan (H-14)';
+
       let daysToBerangkat: number | null = null;
       let dueDateStr = '-';
       if (targetDateStr) {
         const targetMs = new Date(targetDateStr).getTime();
-        const dueMs = targetMs - 30 * 24 * 60 * 60 * 1000; // Tenggat H-30 keberangkatan
+        const dueMs = targetMs - offsetDays * 24 * 60 * 60 * 1000;
         dueDateStr = new Date(dueMs).toISOString().slice(0, 10);
         daysToBerangkat = Math.ceil((targetMs - Date.now()) / (1000 * 60 * 60 * 24));
       }
-      const daysToDue = daysToBerangkat !== null ? daysToBerangkat - 30 : null;
+      const daysToDue = daysToBerangkat !== null ? daysToBerangkat - offsetDays : null;
       const isOverdue = daysToDue !== null && daysToDue <= 0;
-      const isUrgent = daysToDue !== null && daysToDue > 0 && daysToDue <= 30;
-      const noDp = (j.total_dibayar || 0) === 0;
+      const isUrgent = daysToDue !== null && daysToDue > 0 && daysToDue <= 14;
 
       return {
         jamaah: j,
         daysToBerangkat,
         daysToDue,
         dueDateStr,
+        labelTenggat,
         isOverdue,
         isUrgent,
         noDp,
@@ -541,7 +545,7 @@ export default function AdminPembayaranPage() {
       modulCode="M8.2"
       subtitle="Pantau total biaya, jumlah dibayar, sisa pembayaran, status pelunasan, dan reminder tenggat pembayaran jamaah."
     >
-      {/* Panel Reminder Tenggat Pembayaran (H-30 sebelum keberangkatan) */}
+      {/* Panel Reminder Tenggat Pembayaran (DP H-30, Pelunasan H-14 sebelum keberangkatan) */}
       {!loadingList && reminderList.length > 0 && (
         <div className="bg-amber-50/90 border border-amber-300 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -552,7 +556,7 @@ export default function AdminPembayaranPage() {
               </span>
             </div>
             <span className="text-[11px] text-amber-900 font-medium">
-              Standar pelunasan: maksimal H-30 sebelum tanggal keberangkatan
+              Ketentuan: DP maks. H-30 &bull; Pelunasan maks. H-14 sebelum keberangkatan
             </span>
           </div>
 
@@ -563,7 +567,7 @@ export default function AdminPembayaranPage() {
               const waText = encodeURIComponent(
                 `Assalamu'alaikum ${j.nama_lengkap}, kami dari Yayasan Darunnisa Travel mengingatkan sisa pembayaran paket ${
                   j.keberangkatan?.paket?.nama_paket || 'Umrah/Haji'
-                } sebesar ${formatRupiah(sisa)} (tenggat pelunasan H-30: ${
+                } sebesar ${formatRupiah(sisa)} (tenggat ${item.labelTenggat}: ${
                   item.dueDateStr
                 }). Terima kasih.`
               );
@@ -578,7 +582,7 @@ export default function AdminPembayaranPage() {
                         {j.nama_lengkap}
                       </div>
                       <div className="text-[11px] font-mono text-slate-500">
-                        {j.no_jamaah} &bull; Tenggat: {item.dueDateStr}
+                        {j.no_jamaah} &bull; {item.labelTenggat}: {item.dueDateStr}
                       </div>
                     </div>
                     <span
@@ -609,7 +613,7 @@ export default function AdminPembayaranPage() {
                     <button
                       type="button"
                       onClick={() => handleOpenDetail(j.id_jamaah)}
-                      className="flex-1 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-semibold py-1.5 px-2.5 rounded-lg text-[11px] cursor-pointer text-center"
+                      className="flex-1 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold py-1.5 px-2.5 rounded-lg text-[11px] cursor-pointer text-center"
                     >
                       Catat Bayar
                     </button>
@@ -674,7 +678,7 @@ export default function AdminPembayaranPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#0b2242] text-white border-b border-[#163d73]">
+              <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                 <th className="py-3.5 px-4 font-semibold">No. Jamaah</th>
                 <th className="py-3.5 px-4 font-semibold">Nama</th>
                 <th className="py-3.5 px-4 font-semibold">Keberangkatan</th>
@@ -751,7 +755,7 @@ export default function AdminPembayaranPage() {
                     >
                       <button
                         onClick={() => handleOpenDetail(j.id_jamaah)}
-                        className="inline-flex items-center gap-1 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
                       >
                         <CreditCard className="w-3.5 h-3.5" />
                         <span>Detail (UI-11)</span>

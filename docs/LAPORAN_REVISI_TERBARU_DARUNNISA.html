@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laporan Revisi &amp; Fitur Baru - Darunnisa Hajj &amp; Umrah Travel</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 13mm 13mm 13mm 13mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      line-height: 1.4;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .header-box {
+      border-bottom: 3px solid #0b2242;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .header-left h2 {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #b45309;
+      margin: 0 0 2px 0;
+      text-transform: uppercase;
+    }
+    .header-left h1 {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0b2242;
+      margin: 0 0 3px 0;
+    }
+    .header-left p {
+      font-size: 8.3pt;
+      color: #475569;
+      margin: 0;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 8pt;
+      color: #334155;
+      flex-shrink: 0;
+    }
+    .badge-doc {
+      display: inline-block;
+      background: #0b2242;
+      color: #fcd34d;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 8pt;
+      margin-bottom: 4px;
+    }
+    .info-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #0b2242;
+      border-radius: 6px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 8.6pt;
+    }
+    h3.section-title {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #ffffff;
+      background: #0b2242;
+      padding: 5px 10px;
+      border-left: 5px solid #f59e0b;
+      margin: 12px 0 7px 0;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 8.1pt;
+    }
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      vertical-align: top;
+      text-align: left;
+    }
+    thead th {
+      background-color: #0b2242;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8.1pt;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .status-ready {
+      display: inline-block;
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 7.4pt;
+      white-space: nowrap;
+    }
+    .code-file {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 7.3pt;
+      color: #1e3a8a;
+      background: #eff6ff;
+      padding: 1px 4px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .cred-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .cred-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      font-size: 8.2pt;
+    }
+    .cred-card h4 {
+      margin: 0 0 4px 0;
+      font-size: 8.5pt;
+      color: #0b2242;
+    }
+    .footer-note {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 7.8pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <div class="header-left">
+      <h2>Darunnisa Hajj &amp; Umrah Travel &bull; Tim RAM (4IA01)</h2>
+      <h1>LAPORAN REVISI UI/UX &amp; FITUR TAMBAHAN (SIAP RE-TEST)</h1>
+      <p>Untuk: <strong>Tim Penguji / Lead Tester (Ramadhan Ilyas Nur Felim)</strong> &bull; Pelaksana: Mikhael Adicahya Kurniawan</p>
+    </div>
+    <div class="header-right">
+      <div class="badge-doc">SIAP UJI ULANG (VERIFIED)</div>
+      <div>Tanggal Update: <strong>26 November 2026</strong></div>
+      <div>Commit Build: <strong>e9335d6 (Next.js 16.4.6)</strong></div>
+    </div>
+  </div>
+
+  <div class="info-banner">
+    Seluruh <strong>6 poin revisi UI/UX</strong> berdasarkan catatan dokumen terbaru beserta <strong>5 fitur tambahan</strong> telah diterapkan, lolos <em>production build</em> (15/15 route), lolos verifikasi ulang ATP otomatis (<strong>27/27 Non-AI</strong> &amp; <strong>10/10 AI</strong> lulus 100%), dan sudah <strong>live di Vercel</strong> (<code>https://pppl-two.vercel.app</code>).
+  </div>
+
+  <h3 class="section-title">BAGIAN 1. REVISI UI/UX TERBARU (COMMIT e9335d6)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%;">No</th>
+        <th style="width:18%;">Halaman / Modul</th>
+        <th style="width:28%;">Catatan Revisi</th>
+        <th style="width:42%;">Perbaikan yang Diterapkan</th>
+        <th style="width:8%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td><strong>Beranda: Navbar &amp; Hero</strong></td>
+        <td>Terlalu banyak tombol duplikat; Lacak &amp; Daftar di atas kanan; Simulasi Biaya ditaruh di tengah bersama Jadwal &amp; Pencocok AI.</td>
+        <td>Link navigasi tengah duplikat di Navbar dihapus (tersisa <code>A/A+/A++</code>, <strong>Lacak Pengajuan</strong>, dan <strong>Daftar Online</strong> di kanan atas). Hero kini memiliki 3 tombol utama tanpa duplikasi: <strong>Lihat Jadwal Paket</strong>, <strong>Simulasi Biaya</strong>, dan <strong>Pencocok AI</strong>.<br/><span class="code-file">components/Navbar.tsx</span> <span class="code-file">components/Hero.tsx</span></td>
+        <td><span class="status-ready">Selesai</span></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td><strong>Kelola Data Paket</strong><br/>(UI-07 &bull; <code>/admin/paket</code>)</td>
+        <td>Tulisan Aksi ditengahkan; ikon <code>+</code> ganda dihapus; status <code>Ya/Tidak</code> diganti toggle slide button hijau/abu-abu.</td>
+        <td>Header &amp; isi kolom <strong>Aksi</strong> diratakan ke tengah; karakter <code>+</code> ganda pada tombol <strong>Tambah Paket</strong> (serta <em>Tambah Jadwal</em> &amp; <em>Tambah Jamaah</em>) dihapus; tombol status aktif diganti menjadi <strong>Toggle Slide Switch On/Off</strong> hijau/abu-abu.<br/><span class="code-file">app/admin/paket/page.tsx</span></td>
+        <td><span class="status-ready">Selesai</span></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td><strong>Jadwal Keberangkatan</strong><br/>(UI-12 &bull; <code>/admin/jadwal</code>)</td>
+        <td>Tulisan Aksi ditengahkan; tambah tombol hapus jadwal di modal Ubah; hapus baris Bulan agar tidak bentrok dengan Tanggal Berangkat.</td>
+        <td>Kolom <strong>Aksi</strong> diratakan ke tengah; dropdown <strong>Bulan (1&ndash;12)</strong> dihapus sehingga tahun &amp; bulan Umrah otomatis diekstrak dari <strong>Tanggal Berangkat</strong>; tombol <strong>Hapus Jadwal</strong> (konfirmasi 2-klik) ditambahkan di modal Ubah di samping <em>Simpan Jadwal</em> (aman jika masih ada jamaah).<br/><span class="code-file">app/admin/jadwal/page.tsx</span> <span class="code-file">services/admin.service.ts</span></td>
+        <td><span class="status-ready">Selesai</span></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td><strong>Multi-Akun &amp; Log Admin</strong><br/>(<code>/admin/log</code>)</td>
+        <td>Agar Log Admin jelas mencatat siapa yang login &amp; bertindak, perlu cara membuat beberapa akun admin berbeda.</td>
+        <td>Ditambahkan Tab <strong>Kelola Akun Admin</strong> di halaman <code>/admin/log</code> lengkap dengan formulir pembuatan akun staf baru (password otomatis di-hash SHA-256) dan hapus akun staf (admin utama terlindungi).<br/><span class="code-file">app/admin/log/page.tsx</span> <span class="code-file">services/admin.service.ts</span></td>
+        <td><span class="status-ready">Selesai</span></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td><strong>Beranda &amp; Footer</strong></td>
+        <td>Hapus bagian testimoni fiktif dan tombol/kode yang tidak diperlukan di bagian bawah beranda &amp; footer.</td>
+        <td>Komponen testimoni fiktif di atas footer dihapus; tombol duplikat <em>Lacak Status Pengajuan</em> serta label teknis <code>(UI-xx)</code> pada daftar layanan Footer dibersihkan.<br/><span class="code-file">app/HomePageClient.tsx</span> <span class="code-file">components/Footer.tsx</span></td>
+        <td><span class="status-ready">Selesai</span></td>
+      </tr>
+      <tr>
+        <td><strong>6</strong></td>
+        <td><strong>Pengajuan Masuk</strong><br/>(UI-08 &bull; <code>/admin/pengajuan</code>)</td>
+        <td>Tombol Tolak di sebelah Daftarkan tidak diperlukan karena penolakan sudah muncul langsung lewat dropdown status Ditolak.</td>
+        <td>Tombol <strong>Tolak</strong> ganda dihapus (penolakan tetap melalui dropdown status <em>Ditolak</em> yang langsung memunculkan modal alasan tolak); header kolom <strong>Aksi</strong> diratakan ke tengah; ikon <strong>Hapus</strong> tetap tersedia.<br/><span class="code-file">app/admin/pengajuan/page.tsx</span></td>
+        <td><span class="status-ready">Selesai</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="section-title">BAGIAN 2. RINGKASAN 5 FITUR TAMBAHAN (COMMIT 2b28ed8)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%;">No</th>
+        <th style="width:22%;">Fitur Baru</th>
+        <th style="width:66%;">Deskripsi &amp; Lokasi Pengujian</th>
+        <th style="width:8%;">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td><strong>Search Bulan di Katalog</strong></td>
+        <td>Dropdown filter <strong>Bulan Keberangkatan</strong> (Januari&ndash;Desember) ditambahkan di bilah pencarian katalog publik (<code>components/PackageList.tsx</code>).</td>
+        <td><span class="status-ready">Live</span></td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td><strong>Kontrol Ukuran Font</strong></td>
+        <td>Skala font dasar diperbesar menjadi <code>16.5px</code> dilengkapi tombol <strong><code>A</code> / <code>A+</code> / <code>A++</code></strong> di Navbar publik &amp; header Admin (tersimpan di <code>localStorage</code>).</td>
+        <td><span class="status-ready">Live</span></td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td><strong>Log Aktivitas Admin</strong></td>
+        <td>Menu baru <strong>Log Admin (<code>/admin/log</code>)</strong> merekam seluruh aktivitas staf (login, kelola paket/jadwal/pengajuan/jamaah/pembayaran) lengkap dengan filter &amp; pencarian.</td>
+        <td><span class="status-ready">Live</span></td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td><strong>Reminder Tenggat Bayar</strong></td>
+        <td>Panel <strong>Reminder Tenggat Pembayaran (H-30 keberangkatan)</strong> pada <code>/admin/pembayaran</code> menampilkan jamaah belum lunas beserta tombol cepat <strong>Catat Bayar</strong> &amp; <strong>Ingatkan WA</strong>.</td>
+        <td><span class="status-ready">Live</span></td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td><strong>Kalender Jadwal</strong></td>
+        <td>Tab ke-3 <strong>Kalender Jadwal</strong> di <code>/admin/jadwal</code> menampilkan grid kalender bulanan interaktif, tombol lompat cepat ke bulan berjadwal, dan klik jadwal untuk ubah langsung.</td>
+        <td><span class="status-ready">Live</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cred-box">
+    <div class="cred-card">
+      <h4>Akses Live Deployment (Vercel)</h4>
+      <div>Portal Publik: <strong><code>https://pppl-two.vercel.app</code></strong></div>
+      <div>Login Admin: <strong><code>https://pppl-two.vercel.app/admin/login</code></strong></div>
+    </div>
+    <div class="cred-card">
+      <h4>Kredensial Admin Utama (Bisa Tambah Akun di /admin/log)</h4>
+      <div>Username: <strong><code>admin</code></strong> &bull; Password: <strong><code>admin123</code></strong></div>
+      <div>Hasil Verifikasi ATP Otomatis: <strong>27/27 Non-AI (100%)</strong></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span>Build Status: Next.js 16.4.6 &bull; 15/15 Routes Compiled &bull; Commit: <code>e9335d6</code></span>
+    <span>Tim RAM (4IA01) &ndash; Pengelolaan Proyek Perangkat Lunak (IT045341)</span>
+  </div>
+
+</body>
+</html>

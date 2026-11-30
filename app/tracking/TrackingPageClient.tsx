@@ -226,7 +226,7 @@ export default function TrackingPageClient() {
         {pengajuanData && (
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs animate-fadeIn">
             {/* Top Card Header */}
-            <div className="bg-[#0b2242] text-white px-6 py-4 flex items-center justify-between gap-4">
+            <div className="bg-[#1E3AB0] text-white px-6 py-4 flex items-center justify-between gap-4">
               <div>
                 <span className="text-[10px] uppercase tracking-wider text-amber-300 font-semibold block">
                   Hasil Pelacakan Pengajuan
@@ -317,7 +317,7 @@ export default function TrackingPageClient() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-semibold px-4 py-2.5 rounded-xl transition-colors text-xs"
+                  className="inline-flex items-center gap-1.5 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold px-4 py-2.5 rounded-xl transition-colors text-xs"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Hubungi Staf Yayasan Darunnisa</span>

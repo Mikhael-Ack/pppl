@@ -263,7 +263,7 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
   }
 
   const lines: string[] = [
-    'KONTEKS RESMI KATALOG PAKET & RINGKASAN HISTORIS YAYASAN DARUNNISA (PPIU U.412/2021, PIHK 912/2023):',
+    'KONTEKS RESMI KATALOG PAKET & RINGKASAN HISTORIS YAYASAN DARUNNISA (PPIU 9120204920726-0001, PIHK 12680004727420003):',
     `Total jamaah aktif terdaftar saat ini (agregat): ${totalJamaahAktif} jamaah (Umrah: ${jamaahPerProgram.umrah}, Haji Reguler: ${jamaahPerProgram.haji_reguler}, Haji Khusus: ${jamaahPerProgram.haji_khusus}).`,
     'Daftar Paket Aktif:',
   ];

@@ -218,7 +218,7 @@ export default function AdminPaketPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#0b2242] text-white border-b border-[#163d73]">
+              <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                 <th className="py-3.5 px-4 font-semibold">Kode</th>
                 <th className="py-3.5 px-4 font-semibold">Nama Paket</th>
                 <th className="py-3.5 px-4 font-semibold">Program</th>
@@ -307,7 +307,7 @@ export default function AdminPaketPage() {
                       <div className="inline-flex items-center justify-center gap-1.5">
                         <button
                           onClick={() => handleOpenEdit(pkg)}
-                          className="inline-flex items-center gap-1 bg-[#0b2242] hover:bg-[#133666] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
                         >
                           <Pencil className="w-3 h-3" />
                           <span>Ubah</span>
@@ -343,7 +343,7 @@ export default function AdminPaketPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
           <div className="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div className="sticky top-0 bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-center justify-between">
+            <div className="sticky top-0 bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
                   Formulir Paket (M2.2 &bull; UI-07)
@@ -514,7 +514,7 @@ export default function AdminPaketPage() {
                   onChange={(e) =>
                     setForm({ ...form, status_aktif: e.target.checked })
                   }
-                  className="w-4 h-4 accent-[#0b2242] cursor-pointer"
+                  className="w-4 h-4 accent-[#1E3AB0] cursor-pointer"
                 />
               </div>
 
@@ -542,7 +542,7 @@ export default function AdminPaketPage() {
                           },
                         })
                       }
-                      className="w-4 h-4 accent-[#0b2242] cursor-pointer"
+                      className="w-4 h-4 accent-[#1E3AB0] cursor-pointer"
                     />
                   </div>
 
@@ -646,7 +646,7 @@ export default function AdminPaketPage() {
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
           <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden text-xs">
-            <div className="bg-[#0b2242] text-white p-5 border-b border-[#163d73] flex items-center justify-between">
+            <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <h3 className="text-sm font-bold">Hapus Paket</h3>
               <button
                 onClick={() => setDeleteTarget(null)}
