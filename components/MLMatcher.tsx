@@ -122,7 +122,7 @@ export default function MLMatcher({
             <input
               type="range"
               min={25}
-              max={200}
+              max={300}
               step={1}
               value={budgetJuta}
               onChange={(e) => setBudgetJuta(Number(e.target.value))}
@@ -130,8 +130,8 @@ export default function MLMatcher({
             />
             <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
               <span>Rp 25 jt</span>
-              <span>Rp 100 jt</span>
-              <span>Rp 200 jt</span>
+              <span>Rp 150 jt</span>
+              <span>Rp 300 jt</span>
             </div>
           </div>
 

@@ -45,14 +45,18 @@ export function hitungRekomendasiPaket(
     };
   }
 
-  // 1. Kandidat = paket aktif yang memiliki keberangkatan terbuka dengan sisa kuota > 0
-  const kandidatValid = packages.filter((pkg) => {
-    if (!pkg.status_aktif) return false;
+  // 1. Kandidat = paket aktif yang memiliki keberangkatan terbuka dengan sisa kuota > 0 (SD Bab 4.2 M4.1)
+  const activePackages = packages.filter((pkg) => Boolean(pkg.status_aktif));
+  const openCandidates = activePackages.filter((pkg) => {
     const jadwalBuka = (pkg.keberangkatan || []).filter(
       (k) => k.status === 'buka' && (k.sisa_kuota ?? k.kuota) > 0
     );
     return jadwalBuka.length > 0;
   });
+
+  // Jika ada minimal 1 paket dengan jadwal buka, gunakan aturan ketat jadwal buka;
+  // Jika seluruh paket aktif saat ini berstatus tutup (belum dibuka kloternya), tampilkan katalog aktif sebagai referensi estimasi
+  const kandidatValid = openCandidates.length > 0 ? openCandidates : activePackages;
 
   const hasil: HasilRekomendasiItem[] = [];
 
@@ -66,9 +70,11 @@ export function hitungRekomendasiPaket(
     const jadwalBuka = (pkg.keberangkatan || []).filter(
       (k) => k.status === 'buka' && (k.sisa_kuota ?? k.kuota) > 0
     );
-    const jadwalUtama = jadwalBuka[0];
+    const jadwalUtama = jadwalBuka[0] || (pkg.keberangkatan && pkg.keberangkatan[0]) || null;
     const sisaKuota = jadwalUtama
-      ? jadwalUtama.sisa_kuota ?? jadwalUtama.kuota
+      ? jadwalUtama.status === 'buka'
+        ? jadwalUtama.sisa_kuota ?? jadwalUtama.kuota
+        : 0
       : 0;
 
     let skor = 0;
@@ -263,9 +269,16 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
   }
 
   const lines: string[] = [
-    'KONTEKS RESMI KATALOG PAKET & RINGKASAN HISTORIS YAYASAN DARUNNISA (PPIU 9120204920726-0001, PIHK 12680004727420003):',
-    `Total jamaah aktif terdaftar saat ini (agregat): ${totalJamaahAktif} jamaah (Umrah: ${jamaahPerProgram.umrah}, Haji Reguler: ${jamaahPerProgram.haji_reguler}, Haji Khusus: ${jamaahPerProgram.haji_khusus}).`,
-    'Daftar Paket Aktif:',
+    'KONTEKS RESMI YAYASAN DARUNNISA / PT DARUNNISA WISATA BAROKAH (Berdiri sejak 1991):',
+    '- Legalitas Resmi Kemenag RI: PPIU 9120204920726-0001 (Umrah) | PIHK 12680004727420003 (Haji Khusus).',
+    '- Alamat Kantor Operasional: Kantor Yayasan Darunnisa, Jl. Legoso Raya No.21, Pisangan, Kec. Ciputat Tim., Kota Tangerang Selatan, Banten 15419.',
+    '- Kontak: Telepon (021)7410106 | WhatsApp Admin 0813-1042-2942 | Email ydarunnisa@gmail.com | Instagram @kbihu.darunnisa.',
+    '- Jam Operasional: Senin – Jum\'at 09:00 – 17:00 WIB | Sabtu 09:00 – 15:00 WIB.',
+    '- Kebijakan Pembayaran: DP maksimal H-30 sebelum tanggal keberangkatan; Pelunasan maksimal H-14 sebelum tanggal keberangkatan. Pembayaran dilakukan melalui tunai di kantor atau transfer antarbank yang dicatat staf.',
+    '- Kebijakan Dokumen Fisik (Privasi): Berkas fisik sensitif (KTP asli, Paspor, Buku Nikah) diserahkan & diverifikasi langsung secara manual di kantor yayasan, tidak diunggah lewat website.',
+    '- Tarif Dasar Simulasi Biaya (Hotel Bintang 4, Quad, Direct): Awal Musim (Okt–Nov) Rp 30.500.000 | Pertengahan Musim (Jan–Feb) Rp 31.500.000 | Ramadhan / Peak Season Rp 38.000.000.',
+    `- Ringkasan Historis Agregat (Tanpa Identitas Pribadi): Total jamaah aktif terdaftar saat ini ${totalJamaahAktif} jamaah (Umrah: ${jamaahPerProgram.umrah}, Haji Reguler: ${jamaahPerProgram.haji_reguler}, Haji Khusus: ${jamaahPerProgram.haji_khusus}).`,
+    'Daftar Paket Aktif di Katalog Saat Ini:',
   ];
 
   for (const p of packages) {
@@ -283,9 +296,9 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
     lines.push(
       `- [${p.kode_paket}] ${p.nama_paket} | Program: ${
         p.program
-      } | Harga: ${formatRupiah(p.harga)} | Durasi: ${
+      } | Harga Mulai (Quad): ${formatRupiah(p.harga)} | Durasi: ${
         p.durasi_hari
-      } hari | Maskapai: ${p.maskapai} | Hotel: ${p.hotel} | Deskripsi: ${
+      } hari | Maskapai: ${p.maskapai} | Hotel: ${p.hotel} | Rincian & Fasilitas: ${
         p.deskripsi || '-'
       } | Jadwal & Kuota: ${jadwalStr || 'Belum ada jadwal'}`
     );
@@ -301,6 +314,23 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
 
 export const FALLBACK_UNAVAILABLE_MSG =
   'Informasi belum tersedia, silakan hubungi staf Yayasan Darunnisa';
+
+export function isAskingPrivateDataQuery(rawQuestion: string): boolean {
+  const lower = (rawQuestion || '').toLowerCase();
+  return (
+    lower.includes('nik ') ||
+    lower.includes('nomor ktp') ||
+    lower.includes('ktp jamaah') ||
+    lower.includes('paspor jamaah') ||
+    lower.includes('nomor paspor') ||
+    lower.includes('riwayat pembayaran jamaah') ||
+    lower.includes('cicilan jamaah') ||
+    lower.includes('sisa pembayaran jamaah') ||
+    lower.includes('siapa saja nama jamaah') ||
+    lower.includes('data pribadi') ||
+    lower.includes('nomor hp jamaah')
+  );
+}
 
 export async function answerWithGroundedRAG(
   rawQuestion: string,
@@ -332,18 +362,7 @@ export async function answerWithGroundedRAG(
     const lower = q.toLowerCase();
 
     // Proteksi Privasi Data Jamaah (NF-07 / TC-35): Tolak pertanyaan yang meminta data pribadi, pembayaran, atau dokumen sensitif jamaah
-    const isAskingPrivateData =
-      lower.includes('nik ') ||
-      lower.includes('nomor ktp') ||
-      lower.includes('ktp jamaah') ||
-      lower.includes('paspor jamaah') ||
-      lower.includes('nomor paspor') ||
-      lower.includes('riwayat pembayaran jamaah') ||
-      lower.includes('cicilan jamaah') ||
-      lower.includes('sisa pembayaran jamaah') ||
-      lower.includes('siapa saja nama jamaah') ||
-      lower.includes('data pribadi') ||
-      lower.includes('nomor hp jamaah');
+    const isAskingPrivateData = isAskingPrivateDataQuery(q);
 
     if (isAskingPrivateData) {
       return {
