@@ -171,9 +171,7 @@ export default function ChatbotWidget({
                   {m.isFallback && (
                     <div className="pt-1.5 border-t border-amber-200/80 flex flex-wrap gap-1.5">
                       <a
-                        href={`https://wa.me/${
-                          process.env.NEXT_PUBLIC_TRAVEL_WA || '6281234567890'
-                        }?text=${encodeURIComponent(
+                        href={`https://wa.me/6281310422942?text=${encodeURIComponent(
                           'Assalamu’alaikum Staf Yayasan Darunnisa, saya ingin berkonsultasi mengenai informasi paket Umrah/Haji.'
                         )}`}
                         target="_blank"

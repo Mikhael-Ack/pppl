@@ -54,13 +54,9 @@ export function hitungRekomendasiPaket(
     return jadwalBuka.length > 0;
   });
 
-  // Jika ada minimal 1 paket dengan jadwal buka, gunakan aturan ketat jadwal buka;
-  // Jika seluruh paket aktif saat ini berstatus tutup (belum dibuka kloternya), tampilkan katalog aktif sebagai referensi estimasi
-  const kandidatValid = openCandidates.length > 0 ? openCandidates : activePackages;
-
   const hasil: HasilRekomendasiItem[] = [];
 
-  for (const pkg of kandidatValid) {
+  for (const pkg of openCandidates) {
     const hargaPaket = Number(pkg.harga);
     // 2. JIKA harga > anggaran_maks -> lewati (Flowchart Gambar 7.1 M4.1)
     if (hargaPaket > pref.anggaran_maks) {
@@ -285,11 +281,11 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
     const jadwalStr = (p.keberangkatan || [])
       .map(
         (k) =>
-          `${k.tgl_berangkat || `Tahun ${k.tahun}`} (Status: ${
-            k.status
-          }, Kuota: ${k.kuota}, Terisi: ${k.jumlah_terisi || 0}, Sisa: ${
-            k.sisa_kuota ?? k.kuota
-          } kursi)`
+          `${k.tgl_berangkat || `Tahun ${k.tahun}`} (${
+            k.status === 'buka'
+              ? `Status: buka, Sisa: ${k.sisa_kuota ?? k.kuota} dari ${k.kuota} kursi`
+              : 'Status: tutup, pendaftaran ditutup'
+          })`
       )
       .join('; ');
 
@@ -390,9 +386,11 @@ export async function answerWithGroundedRAG(
       const sisaInfo = jdw
         ? `Jadwal keberangkatan: ${
             jdw.tgl_berangkat || `Tahun ${jdw.tahun}`
-          } dengan sisa kuota ${jdw.sisa_kuota ?? jdw.kuota} dari ${
-            jdw.kuota
-          } kursi.`
+          }, ${
+            jdw.status === 'buka'
+              ? `sisa kuota ${jdw.sisa_kuota ?? jdw.kuota} dari ${jdw.kuota} kursi`
+              : 'pendaftaran ditutup'
+          }.`
         : '';
       return {
         reply: `Berdasarkan data katalog terbaru: Paket ${p.nama_paket} (${
@@ -451,7 +449,7 @@ export async function answerWithGroundedRAG(
           )
           .join('; ');
         return {
-          reply: `Untuk program Haji, tersedia: ${detailHaji}. Terdaftar resmi di Kemenag RI (PIHK 912/2023).`,
+          reply: `Untuk program Haji, tersedia: ${detailHaji}. Terdaftar resmi di Kemenag RI (PIHK 12680004727420003).`,
           contextUsed: rag.contextText,
           isFallback: false,
         };
@@ -491,7 +489,11 @@ export async function answerWithGroundedRAG(
             (k) =>
               `${p.nama_paket}: ${
                 k.tgl_berangkat || `Tahun ${k.tahun}`
-              } (Sisa ${k.sisa_kuota ?? k.kuota}/${k.kuota} kursi)`
+              } (${
+                k.status === 'buka'
+                  ? `Sisa ${k.sisa_kuota ?? k.kuota}/${k.kuota} kursi`
+                  : 'Pendaftaran ditutup'
+              })`
           )
         )
         .join('; ');

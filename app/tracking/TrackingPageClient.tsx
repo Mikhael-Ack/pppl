@@ -186,30 +186,7 @@ export default function TrackingPageClient() {
             </div>
           </form>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 mt-4 pt-3 border-t border-slate-100">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span>Coba kode contoh:</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setQueryInput('DRN-REG-0001');
-                  runSearch('DRN-REG-0001');
-                }}
-                className="text-blue-800 font-mono font-bold hover:underline cursor-pointer bg-blue-50 px-2 py-0.5 rounded border border-blue-200"
-              >
-                DRN-REG-0001 (Diproses)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setQueryInput('DRN-REG-0004');
-                  runSearch('DRN-REG-0004');
-                }}
-                className="text-rose-800 font-mono font-bold hover:underline cursor-pointer bg-rose-50 px-2 py-0.5 rounded border border-rose-200"
-              >
-                DRN-REG-0004 (Ditolak)
-              </button>
-            </div>
+          <div className="flex flex-wrap items-center justify-end gap-2 text-[11px] text-slate-500 mt-4 pt-3 border-t border-slate-100">
             <span className="text-slate-400">Halaman baca saja (Read-only)</span>
           </div>
         </div>
@@ -312,7 +289,7 @@ export default function TrackingPageClient() {
                   Butuh bantuan terkait pengajuan Anda?
                 </span>
                 <a
-                  href={`https://wa.me/${process.env.NEXT_PUBLIC_TRAVEL_WA || '6281234567890'}?text=${encodeURIComponent(
+                  href={`https://wa.me/6281310422942?text=${encodeURIComponent(
                     `Assalamu'alaikum Admin Yayasan Darunnisa, saya ingin mengonfirmasi pengajuan dengan kode ${pengajuanData.kode_pengajuan}`
                   )}`}
                   target="_blank"

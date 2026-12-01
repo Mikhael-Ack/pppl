@@ -122,10 +122,12 @@ export default function PackageDetailModal({
                       <div className="flex items-center gap-3">
                         <div className="text-right">
                           <span className="text-[10px] text-slate-500 block">
-                            Sisa Kuota Kursi
+                            Ketersediaan Kursi
                           </span>
                           <span className="font-bold text-blue-950 font-mono">
-                            Sisa {sisa} / {jdw.kuota} Kursi
+                            {jdw.status !== 'buka'
+                              ? 'Pendaftaran Ditutup'
+                              : `Sisa ${sisa} / ${jdw.kuota} Kursi`}
                           </span>
                         </div>
                         <span

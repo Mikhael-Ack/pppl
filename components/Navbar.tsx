@@ -22,8 +22,6 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-blue-200/80 shrink-0">
-            <span>Yayasan Darunnisa &bull; Berdiri sejak 1991</span>
-            <span className="text-blue-900">•</span>
             <a href="tel:081310422942" className="flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors">
               <Phone className="w-3 h-3 text-amber-300" />
               <span>0813-1042-2942</span>
@@ -49,7 +47,7 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
               Darunnisa Hajj &amp; Umrah
             </div>
             <div className="text-[9px] sm:text-[10px] text-blue-200/75 tracking-wider uppercase font-medium truncate">
-              Yayasan Darunnisa &bull; Berdiri Sejak 1991
+              Yayasan Darunnisa
             </div>
           </div>
         </Link>

@@ -1,6 +1,5 @@
 import { supabase } from '@/lib/supabase';
 import { PengajuanInput, PengajuanItem } from '@/types/pengajuan.types';
-import { FALLBACK_PACKAGES } from './packages.service';
 
 /**
  * M3.1 Kirim Pengajuan Pendaftaran (UI-03)
@@ -96,14 +95,7 @@ export async function submitPengajuan(
       return { success: false, error: error.message };
     }
 
-    const item = data as PengajuanItem;
-    if (!item.paket && item.id_paket) {
-      item.paket =
-        FALLBACK_PACKAGES.find((p) => p.id_paket === item.id_paket) ||
-        FALLBACK_PACKAGES[0];
-    }
-
-    return { success: true, data: item };
+    return { success: true, data: data as PengajuanItem };
   } catch (err: any) {
     console.error('[PengajuanService] Exception:', err);
     return { success: false, error: err.message || 'Terjadi kesalahan jaringan' };
@@ -155,50 +147,7 @@ export async function trackPengajuan(query: string): Promise<PengajuanItem | nul
       console.warn('[PengajuanService] Track query error:', error.message);
     }
 
-    if (data) {
-      const item = data as PengajuanItem;
-      if (!item.paket) {
-        item.paket =
-          FALLBACK_PACKAGES.find((p) => p.id_paket === item.id_paket) ||
-          FALLBACK_PACKAGES[0];
-      }
-      return item;
-    }
-
-    // Fallback data contoh demo sesuai Gambar 6.1 SD (UI-14 Pelacakan Pengajuan)
-    if (upper === 'DRN-REG-0001') {
-      return {
-        id_pengajuan: 1,
-        kode_pengajuan: 'DRN-REG-0001',
-        nama_lengkap: 'Ahmad Subagio',
-        jenis_kelamin: 'L',
-        no_hp: '081234567890',
-        alamat: 'Jakarta Timur',
-        id_paket: 1,
-        tgl_pengajuan: '2026-11-07T09:00:00Z',
-        status_pengajuan: 'diproses',
-        alasan_tolak: null,
-        paket: FALLBACK_PACKAGES[0],
-      };
-    }
-
-    if (upper === 'DRN-REG-0004') {
-      return {
-        id_pengajuan: 4,
-        kode_pengajuan: 'DRN-REG-0004',
-        nama_lengkap: 'Andi Pratama',
-        jenis_kelamin: 'L',
-        no_hp: '085611223344',
-        alamat: 'Bekasi',
-        id_paket: 1,
-        tgl_pengajuan: '2026-11-08T14:20:00Z',
-        status_pengajuan: 'ditolak',
-        alasan_tolak: 'Kuota keberangkatan Maret 2027 sudah penuh.',
-        paket: FALLBACK_PACKAGES[0],
-      };
-    }
-
-    return null;
+    return (data as PengajuanItem | null) ?? null;
   } catch (err) {
     console.error('[PengajuanService] Track exception:', err);
     return null;

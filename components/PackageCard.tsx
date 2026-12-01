@@ -52,7 +52,11 @@ export default function PackageCard({ pkg, onViewDetail, onRegister }: PackageCa
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
           {getProgramBadge(pkg.program)}
           <span className="text-[11px] font-mono text-slate-500 font-medium">
-            {sisaKuota !== null ? `Sisa ${sisaKuota} Kursi` : pkg.kode_paket}
+            {!jadwal
+              ? pkg.kode_paket
+              : jadwal.status !== 'buka'
+              ? 'Pendaftaran Ditutup'
+              : `Sisa ${sisaKuota} Kursi`}
           </span>
         </div>
 

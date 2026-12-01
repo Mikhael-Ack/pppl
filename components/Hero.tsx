@@ -23,7 +23,7 @@ export default function Hero({}: HeroProps) {
             </h1>
 
             <p className="text-blue-100/90 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl text-pretty font-normal">
-              Biro perjalanan Haji Khusus dan Umrah resmi Yayasan Darunnisa (PT Darunnisa Wisata Barokah) berdiri sejak 1991. Pilihan hotel nyaman di Makkah &amp; Madinah, penerbangan Garuda &amp; Saudia, serta bimbingan muthawif berpengalaman.
+              Biro perjalanan Haji Khusus dan Umrah resmi Yayasan Darunnisa (PT Darunnisa Wisata Barokah). Pilihan hotel nyaman di Makkah &amp; Madinah, penerbangan Garuda &amp; Saudia, serta bimbingan muthawif berpengalaman.
             </p>
 
             <div className="pt-1 flex flex-wrap gap-3">

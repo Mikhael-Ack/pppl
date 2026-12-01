@@ -21,7 +21,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="font-bold text-white text-sm leading-tight">Darunnisa Travel</div>
-                <div className="text-[10px] text-blue-200/75">Yayasan Darunnisa &bull; Sejak 1991</div>
+                <div className="text-[10px] text-blue-200/75">Yayasan Darunnisa</div>
               </div>
             </div>
             <p className="text-blue-100/80 leading-relaxed text-[11px]">

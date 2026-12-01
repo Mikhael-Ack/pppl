@@ -77,7 +77,7 @@ ${rag.contextText}`;
               { role: 'user', content: question },
             ],
             temperature: 0.2,
-            max_tokens: 450,
+            max_tokens: 1500,
           }),
         });
 
