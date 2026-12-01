@@ -27,22 +27,17 @@ export default function MLMatcher({
   onViewDetail,
   onRegister,
 }: MLMatcherProps) {
-  const [budgetJuta, setBudgetJuta] = useState<number>(45);
+  const [budgetJuta, setBudgetJuta] = useState<number>(0); // 0 = belum diisi
   const [program, setProgram] =
-    useState<PreferensiRekomendasi['program']>('all');
+    useState<PreferensiRekomendasi['program'] | ''>('');
   const [waktu, setWaktu] = useState<string>('all');
   const [durasiMaks, setDurasiMaks] = useState<number>(0);
   const [fasilitas, setFasilitas] =
     useState<PreferensiRekomendasi['fasilitas']>('all');
   const [validationError, setValidationError] = useState<string | null>(null);
 
-  const [appliedPref, setAppliedPref] = useState<PreferensiRekomendasi>({
-    anggaran_maks: 45 * 1000000,
-    program: 'all',
-    waktu: 'all',
-    durasi_maks: 0,
-    fasilitas: 'all',
-  });
+  // null = pengunjung belum menekan Cari Rekomendasi
+  const [appliedPref, setAppliedPref] = useState<PreferensiRekomendasi | null>(null);
 
   // Ambil daftar opsi periode waktu keberangkatan dari paket aktif
   const availablePeriods = useMemo(() => {
@@ -62,14 +57,17 @@ export default function MLMatcher({
   }, [packages]);
 
   const hasilRekomendasi = useMemo(() => {
-    return hitungRekomendasiPaket(packages, appliedPref);
+    return appliedPref ? hitungRekomendasiPaket(packages, appliedPref) : null;
   }, [packages, appliedPref]);
 
   const handleCariRekomendasi = () => {
-    if (!budgetJuta || budgetJuta <= 0 || !program) {
-      setValidationError(
-        'Silakan isi anggaran maksimal dan pilih program terlebih dahulu.'
-      );
+    const belumDiisi = [
+      budgetJuta > 0 ? '' : 'anggaran maksimal',
+      program ? '' : 'program',
+    ].filter(Boolean);
+    if (belumDiisi.length > 0 || !program) {
+      setValidationError(`Silakan isi ${belumDiisi.join(' dan ')} terlebih dahulu.`);
+      setAppliedPref(null);
       return;
     }
     setValidationError(null);
@@ -104,26 +102,48 @@ export default function MLMatcher({
         {/* Form Preferensi (Sesuai Gambar 6.1 UI-04 & Bab 4.2 M4.1 SD v1.1) */}
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-2xs">
           {validationError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
+            <div
+              role="alert"
+              className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2"
+            >
               <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{validationError}</span>
             </div>
           )}
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-700">
-                Anggaran maks. per orang:
-              </span>
-              <strong className="text-blue-950 font-mono text-sm tabular-nums">
-                {formatRupiah(budgetJuta * 1000000)}
-              </strong>
+              <label htmlFor="anggaran" className="font-semibold text-slate-700">
+                Anggaran maks. per orang <span className="text-rose-500">*</span>
+              </label>
+            </div>
+            <div
+              className={`flex items-center gap-2 border rounded-lg px-3 py-2 mb-2 bg-slate-50 focus-within:bg-white ${
+                validationError && budgetJuta <= 0
+                  ? 'border-rose-500'
+                  : 'border-slate-200 focus-within:border-blue-800'
+              }`}
+            >
+              <span className="text-xs text-slate-500">Rp</span>
+              <input
+                id="anggaran"
+                type="text"
+                inputMode="numeric"
+                value={budgetJuta ? (budgetJuta * 1000000).toLocaleString('id-ID') : ''}
+                onChange={(e) => {
+                  const angka = Number(e.target.value.replace(/\D/g, '').slice(0, 10));
+                  setBudgetJuta(angka / 1000000);
+                }}
+                placeholder="Contoh: 45.000.000"
+                className="w-full min-w-0 bg-transparent outline-none text-sm font-mono font-bold text-blue-950"
+              />
             </div>
             <input
               type="range"
               min={25}
               max={300}
               step={1}
-              value={budgetJuta}
+              aria-label="Geser anggaran"
+              value={Math.min(300, Math.max(25, budgetJuta))}
               onChange={(e) => setBudgetJuta(Number(e.target.value))}
               className="w-full accent-[#1E3AB0] h-1.5 bg-slate-200 rounded cursor-pointer"
             />
@@ -137,17 +157,22 @@ export default function MLMatcher({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
               <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                Program
+                Program <span className="text-rose-500">*</span>
               </label>
               <select
                 value={program}
                 onChange={(e) =>
                   setProgram(
-                    e.target.value as PreferensiRekomendasi['program']
+                    e.target.value as PreferensiRekomendasi['program'] | ''
                   )
                 }
-                className="w-full text-xs border border-slate-200 rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-blue-800"
+                className={`w-full text-xs border rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-blue-800 ${
+                  validationError && !program ? 'border-rose-500' : 'border-slate-200'
+                }`}
               >
+                <option value="" disabled>
+                  -- Pilih Program --
+                </option>
                 <option value="all">Semua Program</option>
                 <option value="umrah">Umrah</option>
                 <option value="haji_reguler">Haji Reguler</option>
@@ -231,11 +256,15 @@ export default function MLMatcher({
               Paket yang Sesuai dengan Kebutuhan Anda
             </div>
             <span className="text-[11px] font-mono text-slate-500">
-              {hasilRekomendasi.hasil.length} paket cocok
+              {hasilRekomendasi ? `${hasilRekomendasi.hasil.length} paket cocok` : ''}
             </span>
           </div>
 
-          {hasilRekomendasi.pesan_kosong ? (
+          {!hasilRekomendasi ? (
+            <div className="p-8 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-600">
+              Isi anggaran dan pilih program, lalu klik <strong>Cari Rekomendasi</strong>.
+            </div>
+          ) : hasilRekomendasi.pesan_kosong ? (
             <div className="p-8 rounded-xl bg-rose-50/70 border border-rose-200 text-center space-y-2">
               <AlertCircle className="w-6 h-6 text-rose-600 mx-auto" />
               <div className="text-xs font-bold text-rose-900">
