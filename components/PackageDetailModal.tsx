@@ -4,7 +4,12 @@ import { X, Calendar, Plane, Building2, Clock, Users, ShieldCheck, CheckCircle2 
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
 import { adaJadwalBuka } from '@/utils/jadwal';
-import { formatHargaKamar } from '@/utils/kamar';
+import {
+  formatHargaKamar,
+  bacaKamarDariDeskripsi,
+  hapusBarisPilihanKamar,
+} from '@/utils/kamar';
+import DeskripsiPaket from './DeskripsiPaket';
 
 interface PackageDetailModalProps {
   paket: PaketItem | null;
@@ -23,6 +28,12 @@ export default function PackageDetailModal({
     paket.keberangkatan?.find((k) => k.status === 'buka') ||
     (paket.keberangkatan && paket.keberangkatan.length > 0 ? paket.keberangkatan[0] : null);
   const sisaKuota = jadwal ? (jadwal.sisa_kuota ?? jadwal.kuota) : null;
+
+  // Paket yang belum disimpan ulang masih menyimpan harga kamar di dalam deskripsi
+  const daftarKamar = paket.pilihan_kamar ?? bacaKamarDariDeskripsi(paket.deskripsi);
+  const deskripsi = daftarKamar.length
+    ? hapusBarisPilihanKamar(paket.deskripsi || '')
+    : (paket.deskripsi || '').trim();
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-fadeIn">
@@ -71,11 +82,11 @@ export default function PackageDetailModal({
             </div>
           </div>
 
-          {paket.pilihan_kamar && paket.pilihan_kamar.length > 0 && (
+          {daftarKamar.length > 0 && (
             <div className="space-y-2">
               <h4 className="font-bold text-slate-900 text-xs">Pilihan Kamar</h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {paket.pilihan_kamar.map((k) => (
+                {daftarKamar.map((k) => (
                   <div key={k.tipe} className="border border-slate-200 rounded-xl p-3">
                     <span className="text-[11px] text-slate-500 block">{k.tipe}</span>
                     <span className="font-bold font-mono text-blue-950 text-sm">
@@ -168,11 +179,12 @@ export default function PackageDetailModal({
           {/* Description & Inclusions (100% mengikuti isian admin di UI-07) */}
           <div className="space-y-2">
             <h4 className="font-bold text-slate-900 text-xs">Deskripsi &amp; Fasilitas Termasuk</h4>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-700 leading-relaxed text-xs whitespace-pre-line">
-              {paket.deskripsi?.trim()
-                ? paket.deskripsi
-                : 'Belum ada keterangan fasilitas tambahan untuk paket ini. Hubungi staf Yayasan Darunnisa untuk rincian lengkap.'}
-            </div>
+            <DeskripsiPaket
+              teks={
+                deskripsi ||
+                'Belum ada keterangan fasilitas tambahan untuk paket ini. Hubungi staf Yayasan Darunnisa untuk rincian lengkap.'
+              }
+            />
           </div>
         </div>
 
