@@ -3,6 +3,7 @@
 import { X, Calendar, Plane, Building2, Clock, Users, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
+import { formatHargaKamar } from '@/utils/kamar';
 
 interface PackageDetailModalProps {
   paket: PaketItem | null;
@@ -57,7 +58,7 @@ export default function PackageDetailModal({
           {/* Price & Duration Strip */}
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="text-[11px] text-slate-500 block mb-0.5 font-medium">Biaya Paket All-in</span>
+              <span className="text-[11px] text-slate-500 block mb-0.5 font-medium">Mulai dari</span>
               <div className="text-2xl font-bold text-blue-950 font-mono tracking-tight">
                 {formatRupiah(paket.harga)}
                 <span className="text-xs font-normal text-slate-500 ml-1">/ jemaah</span>
@@ -68,6 +69,22 @@ export default function PackageDetailModal({
               <span>Durasi {paket.durasi_hari} Hari</span>
             </div>
           </div>
+
+          {paket.pilihan_kamar && paket.pilihan_kamar.length > 0 && (
+            <div className="space-y-2">
+              <h4 className="font-bold text-slate-900 text-xs">Pilihan Kamar</h4>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {paket.pilihan_kamar.map((k) => (
+                  <div key={k.tipe} className="border border-slate-200 rounded-xl p-3">
+                    <span className="text-[11px] text-slate-500 block">{k.tipe}</span>
+                    <span className="font-bold font-mono text-blue-950 text-sm">
+                      {formatHargaKamar(k)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Key Facilities Grid (Dinamis sesuai data paket dari Admin UI-07) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -96,7 +96,7 @@ export default function PackageCard({ pkg, onViewDetail, onRegister }: PackageCa
         {/* Quick Pricing Badge */}
         <div className="bg-slate-50 rounded-xl p-3 text-xs border border-slate-100 flex items-center justify-between">
           <div>
-            <div className="text-[10px] text-slate-500 font-medium">Biaya Paket All-in</div>
+            <div className="text-[10px] text-slate-500 font-medium">Mulai dari</div>
             <div className="text-lg font-bold font-mono text-blue-950 tabular-nums">
               {formatRupiah(pkg.harga)}
             </div>

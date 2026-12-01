@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { PaketItem } from '@/types/package.types';
 import { getActivePackages } from './packages.service';
 import { formatRupiah } from '@/utils/formatters';
+import { ringkasPilihanKamar } from '@/utils/kamar';
 
 /**
  * M4.1 Rekomendasi Paket Berbasis AI (UI-04)
@@ -294,7 +295,9 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
         p.program
       } | Harga Mulai (Quad): ${formatRupiah(p.harga)} | Durasi: ${
         p.durasi_hari
-      } hari | Maskapai: ${p.maskapai} | Hotel: ${p.hotel} | Rincian & Fasilitas: ${
+      } hari | Pilihan Kamar: ${
+        ringkasPilihanKamar(p.pilihan_kamar) || '(lihat rincian)'
+      } | Maskapai: ${p.maskapai} | Hotel: ${p.hotel} | Rincian & Fasilitas: ${
         p.deskripsi || '-'
       } | Jadwal & Kuota: ${jadwalStr || 'Belum ada jadwal'}`
     );

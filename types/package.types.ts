@@ -10,7 +10,14 @@ export interface KeberangkatanItem {
   sisa_kuota?: number;
 }
 
+export interface PilihanKamar {
+  tipe: string;
+  mata_uang: 'IDR' | 'USD';
+  harga: number;
+}
+
 export interface PaketItem {
+  pilihan_kamar?: PilihanKamar[] | null;
   id_paket: number;
   kode_paket: string;
   nama_paket: string;

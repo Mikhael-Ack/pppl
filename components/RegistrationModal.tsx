@@ -269,7 +269,7 @@ export default function RegistrationModal({
                 >
                   {packages.map((pkg) => (
                     <option key={pkg.id_paket} value={pkg.id_paket}>
-                      {pkg.nama_paket} ({formatRupiah(pkg.harga)})
+                      {pkg.nama_paket} (mulai {formatRupiah(pkg.harga)})
                     </option>
                   ))}
                 </select>

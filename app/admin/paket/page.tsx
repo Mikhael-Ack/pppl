@@ -7,10 +7,13 @@ import {
   savePaketAdmin,
   togglePaketStatusAdmin,
   deletePaketAdmin,
+  cekKolomPilihanKamar,
   SavePaketInput,
 } from '@/services/admin.service';
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
+import { bacaKamarDariDeskripsi, hargaMulaiRupiah } from '@/utils/kamar';
+import PilihanKamarEditor from '@/components/PilihanKamarEditor';
 import {
   Plus,
   Pencil,
@@ -30,6 +33,7 @@ export default function AdminPaketPage() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PaketItem | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [kolomKamarAda, setKolomKamarAda] = useState(false);
 
   const [form, setForm] = useState<SavePaketInput>({
     id_paket: undefined,
@@ -53,7 +57,11 @@ export default function AdminPaketPage() {
 
   const loadData = useCallback(async () => {
     setLoading(true);
-    const data = await getAllPackagesAdmin();
+    const [data, adaKolom] = await Promise.all([
+      getAllPackagesAdmin(),
+      cekKolomPilihanKamar(),
+    ]);
+    setKolomKamarAda(adaKolom);
     setPackages(data);
     setLoading(false);
   }, []);
@@ -75,6 +83,7 @@ export default function AdminPaketPage() {
       durasi_hari: 9,
       deskripsi: '',
       status_aktif: true,
+      pilihan_kamar: kolomKamarAda ? [] : undefined,
       jadwal_awal: {
         buat_jadwal: true,
         tahun: 2027,
@@ -99,6 +108,9 @@ export default function AdminPaketPage() {
       durasi_hari: Number(pkg.durasi_hari),
       deskripsi: pkg.deskripsi || '',
       status_aktif: pkg.status_aktif,
+      pilihan_kamar: kolomKamarAda
+        ? pkg.pilihan_kamar ?? bacaKamarDariDeskripsi(pkg.deskripsi)
+        : undefined,
     });
     setModalOpen(true);
   };
@@ -431,12 +443,18 @@ export default function AdminPaketPage() {
                     type="number"
                     required
                     min={1}
-                    value={form.harga}
+                    value={hargaMulaiRupiah(form.pilihan_kamar) ?? form.harga}
+                    readOnly={hargaMulaiRupiah(form.pilihan_kamar) !== null}
                     onChange={(e) =>
                       setForm({ ...form, harga: Number(e.target.value) })
                     }
                     className="w-full border border-slate-300 rounded-lg px-3 py-2 font-mono text-xs bg-slate-50 focus:bg-white focus:outline-blue-800"
                   />
+                  {hargaMulaiRupiah(form.pilihan_kamar) !== null && (
+                    <p className="text-[10px] text-slate-500 mt-1">
+                      Otomatis dari harga kamar rupiah termurah.
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -455,6 +473,11 @@ export default function AdminPaketPage() {
                   />
                 </div>
               </div>
+
+              <PilihanKamarEditor
+                value={form.pilihan_kamar}
+                onChange={(pilihan_kamar) => setForm((f) => ({ ...f, pilihan_kamar }))}
+              />
 
               <div>
                 <label className="block text-[11px] font-semibold text-slate-700 mb-1">

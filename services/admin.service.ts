@@ -2,6 +2,12 @@ import { supabase } from '@/lib/supabase';
 import { PaketItem, KeberangkatanItem } from '@/types/package.types';
 import { PengajuanItem } from '@/types/pengajuan.types';
 import { recordAdminLog, PerubahanData } from './log.service';
+import { PilihanKamar } from '@/types/package.types';
+import {
+  ringkasPilihanKamar,
+  hapusBarisPilihanKamar,
+  hargaMulaiRupiah,
+} from '@/utils/kamar';
 
 const LABEL_KOLOM: Record<string, string> = {
   kode_paket: 'Kode paket',
@@ -13,6 +19,7 @@ const LABEL_KOLOM: Record<string, string> = {
   durasi_hari: 'Durasi (hari)',
   deskripsi: 'Deskripsi',
   status_aktif: 'Aktif',
+  pilihan_kamar: 'Pilihan kamar',
   id_paket: 'Paket',
   tahun: 'Tahun',
   bulan: 'Bulan',
@@ -87,8 +94,12 @@ async function bandingkan(
   if (!sebelum) return undefined;
   const hasil: PerubahanData[] = [];
   for (const kolom of Object.keys(sesudah)) {
-    const lama = sebelum[kolom] ?? '';
-    const baru = sesudah[kolom] ?? '';
+    let lama = sebelum[kolom] ?? '';
+    let baru = sesudah[kolom] ?? '';
+    if (kolom === 'pilihan_kamar') {
+      lama = ringkasPilihanKamar(lama || []);
+      baru = ringkasPilihanKamar(baru || []);
+    }
     const sama = KOLOM_UANG.includes(kolom)
       ? Number(lama) === Number(baru)
       : String(lama) === String(baru);
@@ -405,6 +416,12 @@ export async function deleteAdminAccount(
 /**
  * M2.2 Kelola Data Paket (UI-07)
  */
+/** Kolom pilihan_kamar baru ada setelah docs/sql/001_pilihan_kamar.sql dijalankan */
+export async function cekKolomPilihanKamar(): Promise<boolean> {
+  const { error } = await supabase.from('paket').select('pilihan_kamar').limit(1);
+  return !error;
+}
+
 export async function getAllPackagesAdmin(): Promise<PaketItem[]> {
   const [{ data: paketData }, { data: jamaahData }] = await Promise.all([
     supabase
@@ -438,6 +455,8 @@ export async function getAllPackagesAdmin(): Promise<PaketItem[]> {
 
 export interface SavePaketInput {
   id_paket?: number;
+  /** undefined = kolom database belum ada, jadi tidak ikut disimpan */
+  pilihan_kamar?: PilihanKamar[];
   kode_paket: string;
   nama_paket: string;
   program: 'umrah' | 'haji_reguler' | 'haji_khusus';
@@ -468,7 +487,20 @@ export async function savePaketAdmin(
     return { success: false, error: 'Kode paket, nama paket, maskapai, dan hotel wajib diisi' };
   }
 
-  if (Number(input.harga) <= 0 || Number(input.durasi_hari) <= 0) {
+  const kamar = input.pilihan_kamar?.map((k) => ({
+    tipe: k.tipe.trim(),
+    mata_uang: k.mata_uang,
+    harga: Number(k.harga),
+  }));
+  if (kamar?.some((k) => !k.tipe || !(k.harga > 0))) {
+    return { success: false, error: 'Setiap pilihan kamar wajib punya nama tipe dan harga lebih dari 0' };
+  }
+  if (kamar && new Set(kamar.map((k) => k.tipe.toLowerCase())).size !== kamar.length) {
+    return { success: false, error: 'Tipe kamar tidak boleh sama' };
+  }
+  const harga = hargaMulaiRupiah(kamar) ?? Number(input.harga);
+
+  if (harga <= 0 || Number(input.durasi_hari) <= 0) {
     return {
       success: false,
       error: 'Harga paket dan durasi perjalanan (hari) harus lebih dari 0',
@@ -508,12 +540,16 @@ export async function savePaketAdmin(
       kode_paket: kode,
       nama_paket: nama,
       program: input.program,
-      harga: Number(input.harga),
+      harga,
       maskapai,
       hotel,
       durasi_hari: Number(input.durasi_hari),
-      deskripsi: input.deskripsi.trim() || null,
+      deskripsi:
+        (kamar?.length
+          ? hapusBarisPilihanKamar(input.deskripsi)
+          : input.deskripsi.trim()) || null,
       status_aktif: input.status_aktif,
+      ...(kamar ? { pilihan_kamar: kamar } : {}),
     };
 
     if (input.id_paket) {
@@ -573,7 +609,7 @@ export async function savePaketAdmin(
       await recordAdminLog({
         aksi: 'TAMBAH_PAKET',
         modul: 'M2.2 Paket',
-        detail: `Menambahkan paket baru ${kode} (${nama}) - Harga Rp ${Number(input.harga).toLocaleString('id-ID')}.`,
+        detail: `Menambahkan paket baru ${kode} (${nama}) - Harga Rp ${harga.toLocaleString('id-ID')}.`,
       });
 
       return { success: true, data: createdPaket };
