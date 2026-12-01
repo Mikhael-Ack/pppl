@@ -51,6 +51,17 @@ const LABEL_KOLOM: Record<string, string> = {
 
 const KOLOM_UANG = ['harga', 'total_biaya'];
 const KOLOM_RAHASIA = ['nik', 'no_hp'];
+// Disamarkan penuh: tabel log dipakai bersama dan belum dilindungi login di sisi server
+const KOLOM_PRIBADI = [
+  'alamat',
+  'nama_ayah',
+  'tempat_lahir',
+  'tanggal_lahir',
+  'pekerjaan',
+  'catatan',
+  'alasan_batal',
+  'alasan_tolak',
+];
 
 function formatNilai(kolom: string, nilai: unknown): string {
   if (nilai === null || nilai === undefined || nilai === '') return '(kosong)';
@@ -86,7 +97,7 @@ async function ambilBaris(
   return data;
 }
 
-/** Daftar kolom yang nilainya berubah. NIK dan No. HP disamarkan agar tidak tersalin ke log. */
+/** Daftar kolom yang nilainya berubah. Data pribadi disamarkan agar tidak tersalin ke log. */
 async function bandingkan(
   sebelum: Record<string, any> | null,
   sesudah: Record<string, any>
@@ -108,6 +119,7 @@ async function bandingkan(
       if (kolom === 'id_paket') return labelPaket(nilai);
       if (kolom === 'id_keberangkatan') return labelKeberangkatan(nilai);
       if (KOLOM_RAHASIA.includes(kolom) && nilai) return `••••${String(nilai).slice(-4)}`;
+      if (KOLOM_PRIBADI.includes(kolom) && nilai) return '(disamarkan)';
       return formatNilai(kolom, nilai);
     };
     hasil.push({
