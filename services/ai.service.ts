@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 import { PaketItem } from '@/types/package.types';
 import { getActivePackages } from './packages.service';
 import { formatRupiah } from '@/utils/formatters';
+import { isAskingPrivateDataQuery, PRIVACY_REFUSAL_MSG } from '@/utils/privasi';
 import { ringkasPilihanKamar } from '@/utils/kamar';
 
 /**
@@ -327,23 +328,6 @@ export async function buildSafeRAGContext(): Promise<RAGContextData> {
 export const FALLBACK_UNAVAILABLE_MSG =
   'Informasi belum tersedia, silakan hubungi staf Yayasan Darunnisa';
 
-export function isAskingPrivateDataQuery(rawQuestion: string): boolean {
-  const lower = (rawQuestion || '').toLowerCase();
-  return (
-    lower.includes('nik ') ||
-    lower.includes('nomor ktp') ||
-    lower.includes('ktp jamaah') ||
-    lower.includes('paspor jamaah') ||
-    lower.includes('nomor paspor') ||
-    lower.includes('riwayat pembayaran jamaah') ||
-    lower.includes('cicilan jamaah') ||
-    lower.includes('sisa pembayaran jamaah') ||
-    lower.includes('siapa saja nama jamaah') ||
-    lower.includes('data pribadi') ||
-    lower.includes('nomor hp jamaah')
-  );
-}
-
 export async function answerWithGroundedRAG(
   rawQuestion: string,
   options?: { simulateLlmFailure?: boolean }
@@ -378,7 +362,7 @@ export async function answerWithGroundedRAG(
 
     if (isAskingPrivateData) {
       return {
-        reply: FALLBACK_UNAVAILABLE_MSG,
+        reply: PRIVACY_REFUSAL_MSG,
         contextUsed: rag.contextText,
         isFallback: true,
       };

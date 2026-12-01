@@ -1,5 +1,7 @@
 'use client';
 
+import TeksChat from './TeksChat';
+
 import { useState } from 'react';
 import { X, Send, Bot, Phone, ClipboardCheck } from 'lucide-react';
 import { PaketItem } from '@/types/package.types';
@@ -167,7 +169,7 @@ export default function ChatbotWidget({
                       : 'bg-white text-slate-800 border border-slate-200 shadow-2xs rounded-tl-xs'
                   }`}
                 >
-                  <div>{m.text}</div>
+                  <TeksChat teks={m.text} />
                   {m.isFallback && (
                     <div className="pt-1.5 border-t border-amber-200/80 flex flex-wrap gap-1.5">
                       <a

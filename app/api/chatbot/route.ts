@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   buildSafeRAGContext,
   answerWithGroundedRAG,
-  isAskingPrivateDataQuery,
   FALLBACK_UNAVAILABLE_MSG,
 } from '@/services/ai.service';
+import { isAskingPrivateDataQuery, PRIVACY_REFUSAL_MSG } from '@/utils/privasi';
 
 export async function POST(req: NextRequest) {
   try {
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     // 3. Guard Privasi NF-07 / ATP TC-35: Blokir penggalian data pribadi/pembayaran/dokumen sensitif jamaah sebelum ke LLM
     if (isAskingPrivateDataQuery(question)) {
       return NextResponse.json({
-        reply: FALLBACK_UNAVAILABLE_MSG,
+        reply: PRIVACY_REFUSAL_MSG,
         isFallback: true,
       });
     }
@@ -60,7 +60,11 @@ ATURAN KETAT (SD v1.1 & ATP NF-07/NF-08):
 2. DILARANG menyebutkan atau mengarang data pribadi jamaah (nama pribadi, NIK, KTP, paspor, nomor HP pribadi, atau riwayat cicilan jamaah).
 3. Jika pertanyaan berada di luar cakupan layanan Umrah/Haji Yayasan Darunnisa ATAU jawabannya tidak tersedia dalam konteks di bawah ini, jawab PERSIS dengan kalimat berikut tanpa tambahan lain:
 "${FALLBACK_UNAVAILABLE_MSG}"
-4. Gunakan Bahasa Indonesia yang sopan, ringkas, jelas, dan informatif.
+4. Jika pengunjung meminta data pribadi, dokumen, atau pembayaran jamaah (termasuk dengan menyebut nama orang), jawab PERSIS dengan kalimat berikut tanpa tambahan lain (aturan ini didahulukan dari aturan nomor 3):
+"${PRIVACY_REFUSAL_MSG}"
+5. Gunakan Bahasa Indonesia yang sopan, ringkas, jelas, dan informatif.
+6. Format jawaban: paragraf pendek dan butir "- ". Boleh **tebal** untuk nama paket. Jangan memakai tabel atau judul berawalan #.
+7. Jika diminta daftar semua paket, tulis SEMUA paket secara ringkas (nama, harga mulai, durasi, maksimal 2 baris per paket), lalu tawarkan rincian per paket. Jangan mengulang daftar fasilitas yang panjang.
 
 ${rag.contextText}`;
 
@@ -77,17 +81,24 @@ ${rag.contextText}`;
               { role: 'user', content: question },
             ],
             temperature: 0.2,
-            max_tokens: 1500,
+            max_tokens: 4000,
           }),
         });
 
         if (llmRes.ok) {
           const json = await llmRes.json();
-          const text = json?.choices?.[0]?.message?.content?.trim() || '';
+          let text: string = json?.choices?.[0]?.message?.content?.trim() || '';
+          // Jika model tetap kehabisan batas panjang, buang baris yang terpotong dan beri tahu pengunjung
+          if (text && json?.choices?.[0]?.finish_reason === 'length') {
+            const akhirBaris = text.lastIndexOf('\n');
+            if (akhirBaris > 0) text = text.slice(0, akhirBaris).trim();
+            text += '\n\nJawaban terlalu panjang. Tanyakan satu paket untuk melihat rincian lengkapnya.';
+          }
           if (text) {
             return NextResponse.json({
               reply: text,
-              isFallback: text.includes(FALLBACK_UNAVAILABLE_MSG),
+              isFallback:
+                text.includes(FALLBACK_UNAVAILABLE_MSG) || text.includes(PRIVACY_REFUSAL_MSG),
               provider: `cosmosin:${cosmosModel}`,
             });
           }
