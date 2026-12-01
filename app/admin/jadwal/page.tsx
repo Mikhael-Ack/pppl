@@ -286,7 +286,7 @@ export default function AdminJadwalPage() {
       )}
 
       {/* Tab Switcher (Sesuai Gambar 6.2 UI-12 SD v1.1) */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-2 inline-flex gap-2 shadow-2xs">
+      <div className="bg-white rounded-2xl border border-slate-200 p-2 flex flex-col sm:inline-flex sm:flex-row gap-2 shadow-2xs [&>button]:justify-center">
         <button
           onClick={() => setActiveTab('jadwal')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
