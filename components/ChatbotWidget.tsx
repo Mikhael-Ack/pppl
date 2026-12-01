@@ -1,9 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import TeksChat from './TeksChat';
 
-import { useState } from 'react';
-import { X, Send, Bot, Phone, ClipboardCheck } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { X, Send, Phone, ClipboardCheck } from 'lucide-react';
 import { PaketItem } from '@/types/package.types';
 import { FALLBACK_UNAVAILABLE_MSG } from '@/services/ai.service';
 
@@ -16,6 +17,22 @@ interface Message {
   sender: 'bot' | 'user';
   text: string;
   isFallback?: boolean;
+}
+
+function LogoChat({ ukuran }: { ukuran: string }) {
+  return (
+    <span
+      className={`${ukuran} rounded-full bg-white border border-blue-200 p-0.5 flex items-center justify-center shrink-0 overflow-hidden`}
+    >
+      <Image
+        src="/images/logo-darunnisa.jpg"
+        alt="Logo Yayasan Darunnisa"
+        width={40}
+        height={40}
+        className="w-full h-full object-contain"
+      />
+    </span>
+  );
 }
 
 export default function ChatbotWidget({
@@ -32,6 +49,28 @@ export default function ChatbotWidget({
       text: 'Assalamu’alaikum! Saya Chatbot AI Informasi Paket Darunnisa Haji & Umrah (UI-05 • M5.1). Silakan tanyakan seputar paket Umrah & Haji, harga, hotel, maskapai, atau jadwal keberangkatan.',
     },
   ]);
+
+  const daftarPesanRef = useRef<HTMLDivElement>(null);
+
+  // Auto scroll: pertanyaan & indikator memuat -> paling bawah; balasan baru -> awal balasan,
+  // supaya jawaban panjang bisa langsung dibaca dari atas
+  useEffect(() => {
+    const daftar = daftarPesanRef.current;
+    if (!isOpen || !daftar) return;
+
+    const terakhir = daftar.lastElementChild;
+    const balasanBaru =
+      !loading && messages.length > 1 && messages[messages.length - 1].sender === 'bot';
+    const tujuan =
+      balasanBaru && terakhir
+        ? daftar.scrollTop +
+          terakhir.getBoundingClientRect().top -
+          daftar.getBoundingClientRect().top -
+          12
+        : daftar.scrollHeight;
+
+    daftar.scrollTo({ top: tujuan, behavior: 'smooth' });
+  }, [messages, loading, isOpen]);
 
   const quickPrompts = [
     'Apa saja paket yang tersedia?',
@@ -108,7 +147,7 @@ export default function ChatbotWidget({
           className="bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 px-3.5 py-3 rounded-full shadow-2xl border border-amber-400/50 flex items-center gap-2 cursor-pointer transition-all hover:scale-105"
           aria-label="Ada pertanyaan? Tanya AI"
         >
-          <Bot className="w-5 h-5 text-amber-300 animate-bounce shrink-0" />
+          <LogoChat ukuran="w-7 h-7" />
           <span className="text-xs font-semibold text-white pr-0.5 hidden sm:inline">
             Ada pertanyaan? Tanya AI
           </span>
@@ -124,9 +163,7 @@ export default function ChatbotWidget({
           {/* Header */}
           <div className="bg-[#1E3AB0] text-white p-3.5 border-b border-[#2d4fd6] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#2949cf] border border-[#3b5ee6] flex items-center justify-center text-amber-300">
-                <Bot className="w-4 h-4" />
-              </div>
+              <LogoChat ukuran="w-9 h-9" />
               <div>
                 <div className="text-xs font-bold text-white flex items-center gap-1.5">
                   <span>Chatbot AI Info Paket</span>
@@ -147,7 +184,10 @@ export default function ChatbotWidget({
           </div>
 
           {/* Messages Body */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-slate-50 text-xs">
+          <div
+            ref={daftarPesanRef}
+            className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-slate-50 text-xs"
+          >
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -156,9 +196,7 @@ export default function ChatbotWidget({
                 }`}
               >
                 {m.sender === 'bot' && (
-                  <div className="w-6 h-6 rounded-full bg-[#1E3AB0] text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-bold">
-                    AI
-                  </div>
+                  <LogoChat ukuran="w-7 h-7" />
                 )}
                 <div
                   className={`p-3 rounded-2xl max-w-[84%] leading-relaxed space-y-2 ${
@@ -204,11 +242,9 @@ export default function ChatbotWidget({
 
             {loading && (
               <div className="flex gap-2 justify-start">
-                <div className="w-6 h-6 rounded-full bg-[#1E3AB0] text-amber-300 flex items-center justify-center shrink-0 text-[10px] font-bold">
-                  AI
-                </div>
+                <LogoChat ukuran="w-7 h-7" />
                 <div className="p-2.5 rounded-2xl bg-white text-slate-500 border border-slate-200 text-[11px] italic">
-                  Mengambil konteks katalog paket (RAG)...
+                  Loading ...
                 </div>
               </div>
             )}
