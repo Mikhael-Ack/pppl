@@ -637,7 +637,7 @@ export default function AdminPembayaranPage() {
 
       {/* Filter Bar UI-13 (Sesuai Gambar 6.2 UI-13 SD v1.1) */}
       <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-4 text-xs shadow-2xs">
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto min-w-0">
           <div className="flex items-center gap-2">
             <label className="font-semibold text-slate-700">Status:</label>
             <select
@@ -651,12 +651,12 @@ export default function AdminPembayaranPage() {
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto min-w-0">
             <label className="font-semibold text-slate-700">Keberangkatan:</label>
             <select
               value={filterKebId}
               onChange={(e) => setFilterKebId(e.target.value)}
-              className="border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-blue-800 font-medium"
+              className="w-full sm:w-auto sm:max-w-md min-w-0 border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-blue-800 font-medium"
             >
               <option value="all">Semua Keberangkatan</option>
               {jadwalList.map((k) => (
