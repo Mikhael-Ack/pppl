@@ -6,6 +6,8 @@ import { X, Send, CheckCircle, AlertCircle, Phone, User, MapPin, Mail, MessageSq
 import { PaketItem } from '@/types/package.types';
 import { submitPengajuan } from '@/services/pengajuan.service';
 import { formatRupiah } from '@/utils/formatters';
+import { bacaKamarDariDeskripsi, formatHargaKamar } from '@/utils/kamar';
+import { adaJadwalBuka } from '@/utils/jadwal';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -27,6 +29,7 @@ export default function RegistrationModal({
   const [alamat, setAlamat] = useState('');
   const [paketId, setPaketId] = useState<number>(selectedPackage?.id_paket || (packages[0]?.id_paket ?? 1));
   const [pesan, setPesan] = useState('');
+  const [tipeKamar, setTipeKamar] = useState('');
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -39,6 +42,13 @@ export default function RegistrationModal({
   }, [selectedPackage]);
 
   if (!isOpen) return null;
+
+  const paketDipilih = packages.find((p) => p.id_paket === Number(paketId));
+  const jadwalDitutup = Boolean(paketDipilih) && !adaJadwalBuka(paketDipilih);
+  const daftarKamar =
+    paketDipilih?.pilihan_kamar ?? bacaKamarDariDeskripsi(paketDipilih?.deskripsi);
+  // Pilihan milik paket lain otomatis diabaikan setelah paket diganti
+  const kamarDipilih = daftarKamar.find((k) => `${paketId}:${k.tipe}` === tipeKamar);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,7 +80,17 @@ export default function RegistrationModal({
       email: email || undefined,
       alamat: alamat,
       id_paket: Number(paketId),
-      pesan: pesan || undefined,
+      // Keterangan ini disimpan di pesan agar langsung terbaca admin di menu Pengajuan
+      pesan:
+        [
+          jadwalDitutup ? '[Minat jadwal berikutnya]' : '',
+          kamarDipilih
+            ? `Kamar: ${kamarDipilih.tipe} (${formatHargaKamar(kamarDipilih)}).`
+            : '',
+          pesan.trim(),
+        ]
+          .filter(Boolean)
+          .join(' ') || undefined,
     });
     setLoading(false);
 
@@ -91,6 +111,7 @@ export default function RegistrationModal({
     setEmail('');
     setAlamat('');
     setPesan('');
+    setTipeKamar('');
     setSuccessData(null);
     setErrorMsg(null);
     onClose();
@@ -108,7 +129,7 @@ export default function RegistrationModal({
               <span>Yayasan Darunnisa</span>
             </div>
             <h3 className="text-lg font-bold tracking-tight text-white">
-              Ajukan Minat Pendaftaran
+              {jadwalDitutup ? 'Minat Jadwal Berikutnya' : 'Ajukan Minat Pendaftaran'}
             </h3>
             <p className="text-[11px] text-blue-200/80 mt-0.5">
               Isi data kontak awal, staf Yayasan Darunnisa akan menghubungi Anda melalui WhatsApp.
@@ -270,6 +291,7 @@ export default function RegistrationModal({
                   {packages.map((pkg) => (
                     <option key={pkg.id_paket} value={pkg.id_paket}>
                       {pkg.nama_paket} (mulai {formatRupiah(pkg.harga)})
+                      {adaJadwalBuka(pkg) ? '' : ' (ditutup)'}
                     </option>
                   ))}
                 </select>
@@ -292,6 +314,40 @@ export default function RegistrationModal({
               </div>
             </div>
 
+            {jadwalDitutup && (
+              <div
+                role="status"
+                className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-[11px] text-amber-950 leading-relaxed"
+              >
+                <strong>Jadwal paket ini sudah ditutup.</strong> Pengajuan ini belum memesan kursi.
+                Staf Yayasan Darunnisa akan menghubungi Anda soal jadwal berikutnya.
+              </div>
+            )}
+
+            {daftarKamar.length > 0 && (
+              <div>
+                <label
+                  htmlFor="pilihan-kamar"
+                  className="block text-[11px] font-semibold text-slate-700 mb-1"
+                >
+                  Pilihan kamar <span className="text-slate-400 font-normal">(opsional)</span>
+                </label>
+                <select
+                  id="pilihan-kamar"
+                  value={kamarDipilih ? tipeKamar : ''}
+                  onChange={(e) => setTipeKamar(e.target.value)}
+                  className="w-full border border-slate-300 rounded-lg p-2 text-xs focus:outline-blue-800 bg-slate-50 focus:bg-white transition-colors"
+                >
+                  <option value="">Belum tahu</option>
+                  {daftarKamar.map((k) => (
+                    <option key={k.tipe} value={`${paketId}:${k.tipe}`}>
+                      {k.tipe} - {formatHargaKamar(k)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
             {/* Pesan Tambahan */}
             <div>
               <label className="block text-[11px] font-semibold text-slate-700 mb-1">
@@ -303,7 +359,7 @@ export default function RegistrationModal({
                   rows={2}
                   value={pesan}
                   onChange={(e) => setPesan(e.target.value)}
-                  placeholder="Mis. butuh kursi roda, jumlah rombongan, tipe kamar"
+                  placeholder="Mis. butuh kursi roda, jumlah rombongan"
                   className="w-full border border-slate-300 rounded-lg pl-8 pr-3 py-2 text-xs focus:outline-blue-800 bg-slate-50 focus:bg-white transition-colors"
                 />
               </div>
@@ -340,7 +396,7 @@ export default function RegistrationModal({
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5" />
-                      <span>Kirim Pengajuan</span>
+                      <span>{jadwalDitutup ? 'Kirim Minat' : 'Kirim Pengajuan'}</span>
                     </>
                   )}
                 </button>

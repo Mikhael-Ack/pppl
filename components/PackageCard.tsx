@@ -2,6 +2,7 @@
 
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
+import { adaJadwalBuka } from '@/utils/jadwal';
 import { Plane, Calendar, Building2, Clock, Eye, ClipboardCheck } from 'lucide-react';
 
 interface PackageCardProps {
@@ -124,7 +125,7 @@ export default function PackageCard({ pkg, onViewDetail, onRegister }: PackageCa
           className="w-full inline-flex items-center justify-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold py-2.5 rounded-xl transition-colors cursor-pointer shadow-xs"
         >
           <ClipboardCheck className="w-3.5 h-3.5" />
-          <span>Daftar</span>
+          <span>{adaJadwalBuka(pkg) ? 'Daftar' : 'Minati Jadwal Berikutnya'}</span>
         </button>
       </div>
     </div>

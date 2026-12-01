@@ -3,6 +3,7 @@
 import { X, Calendar, Plane, Building2, Clock, Users, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
+import { adaJadwalBuka } from '@/utils/jadwal';
 import { formatHargaKamar } from '@/utils/kamar';
 
 interface PackageDetailModalProps {
@@ -190,7 +191,7 @@ export default function PackageDetailModal({
             }}
             className="px-5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl text-xs transition-colors cursor-pointer"
           >
-            Ajukan Pendaftaran Paket Ini
+            {adaJadwalBuka(paket) ? 'Ajukan Pendaftaran Paket Ini' : 'Minati Jadwal Berikutnya'}
           </button>
         </div>
       </div>
