@@ -512,7 +512,7 @@ export default function AdminJadwalPage() {
                   </div>
                 </div>
 
-                <div className="p-4">
+                <div className="p-4 overflow-x-auto">
                   {!kel.jamaah_list || kel.jamaah_list.length === 0 ? (
                     <div className="text-xs text-slate-500 py-4 text-center font-medium">
                       Belum ada jamaah pada periode ini &mdash; Daftar jamaah kosong.
