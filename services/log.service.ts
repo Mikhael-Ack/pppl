@@ -9,6 +9,33 @@ export interface AdminLogItem {
   aksi: string;
   modul: string;
   detail: string;
+  perubahan?: PerubahanData[];
+}
+
+export interface PerubahanData {
+  kolom: string;
+  sebelum: string;
+  sesudah: string;
+}
+
+// Rincian perubahan disimpan di kolom `detail` agar tidak perlu mengubah skema tabel
+const PEMISAH_PERUBAHAN = '||PERUBAHAN||';
+
+function bacaDetail(log: AdminLogItem): AdminLogItem {
+  const [teks, json] = String(log.detail).split(PEMISAH_PERUBAHAN);
+  let perubahan = log.perubahan;
+  if (json) {
+    try {
+      perubahan = JSON.parse(json);
+    } catch {
+      perubahan = undefined;
+    }
+  }
+  // Log lama masih memuat nomor internal seperti "#27"; sembunyikan dari tampilan
+  const bersih = teks
+    .replace(/ (pada keberangkatan|untuk paket) #\d+/g, '')
+    .replace(/ #\d+/g, '');
+  return { ...log, detail: bersih, perubahan };
 }
 
 const LOG_STORAGE_KEY = 'darunnisa_admin_logs';
@@ -66,6 +93,7 @@ export async function recordAdminLog(params: {
   aksi: string;
   modul: string;
   detail: string;
+  perubahan?: PerubahanData[];
   id_admin?: number | null;
   username?: string;
   nama_admin?: string;
@@ -79,7 +107,9 @@ export async function recordAdminLog(params: {
     nama_admin: params.nama_admin || session.nama_admin,
     aksi: params.aksi,
     modul: params.modul,
-    detail: params.detail,
+    detail: params.perubahan
+      ? `${params.detail}${PEMISAH_PERUBAHAN}${JSON.stringify(params.perubahan)}`
+      : params.detail,
   };
 
   // Simpan ke localStorage agar selalu langsung tersedia di UI Log Admin
@@ -124,13 +154,13 @@ export async function getAdminLogs(): Promise<AdminLogItem[]> {
         modul: row.modul || '-',
         detail: row.detail || '-',
       }));
-      return dbLogs;
+      return dbLogs.map(bacaDetail);
     }
   } catch {
     // Gunakan log lokal jika tabel DB tidak ada
   }
 
-  return localLogs;
+  return localLogs.map(bacaDetail);
 }
 
 export function clearLocalAdminLogs(): void {

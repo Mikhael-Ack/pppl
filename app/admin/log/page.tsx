@@ -32,6 +32,7 @@ export default function AdminLogPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterModul, setFilterModul] = useState('all');
+  const [detailLog, setDetailLog] = useState<AdminLogItem | null>(null);
 
   // Form Tambah Akun Admin Baru
   const [newUsername, setNewUsername] = useState('');
@@ -308,7 +309,20 @@ export default function AdminLogPage() {
                             {item.aksi}
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-slate-700">{item.detail}</td>
+                        <td className="py-3 px-4 text-slate-700">
+                          <div className="flex items-center justify-between gap-3">
+                            <span>{item.detail}</span>
+                            {item.perubahan && (
+                              <button
+                                type="button"
+                                onClick={() => setDetailLog(item)}
+                                className="shrink-0 border border-slate-300 hover:border-blue-800 text-slate-700 hover:text-blue-950 font-semibold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer"
+                              >
+                                Detail
+                              </button>
+                            )}
+                          </div>
+                        </td>
                       </tr>
                     ))
                   )}
@@ -399,7 +413,7 @@ export default function AdminLogPage() {
                   {admins.map((adm) => (
                     <tr key={adm.id_admin} className="hover:bg-slate-50/80">
                       <td className="py-3 px-4 font-mono text-slate-500">
-                        #{adm.id_admin}
+                        {adm.id_admin}
                       </td>
                       <td className="py-3 px-4 font-mono font-bold text-blue-950">
                         @{adm.username}
@@ -426,6 +440,57 @@ export default function AdminLogPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      )}
+      {detailLog && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70">
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl text-xs">
+            <div className="flex items-start justify-between gap-3 p-5 border-b border-slate-200">
+              <div>
+                <h3 className="text-sm font-bold text-slate-900">Detail Perubahan</h3>
+                <p className="text-slate-600 mt-1">{detailLog.detail}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  {formatWaktu(detailLog.waktu)} &bull; {detailLog.nama_admin}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDetailLog(null)}
+                className="text-slate-500 hover:text-slate-900 cursor-pointer"
+                aria-label="Tutup"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 overflow-x-auto">
+              {detailLog.perubahan?.length ? (
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                      <th className="py-2.5 px-3 font-semibold">Data</th>
+                      <th className="py-2.5 px-3 font-semibold">Sebelum</th>
+                      <th className="py-2.5 px-3 font-semibold">Sesudah</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {detailLog.perubahan.map((p) => (
+                      <tr key={p.kolom} className="align-top">
+                        <td className="py-2.5 px-3 font-semibold text-slate-900">{p.kolom}</td>
+                        <td className="py-2.5 px-3 text-rose-800 bg-rose-50/60 whitespace-pre-wrap break-words">
+                          {p.sebelum}
+                        </td>
+                        <td className="py-2.5 px-3 text-emerald-900 bg-emerald-50/60 whitespace-pre-wrap break-words">
+                          {p.sesudah}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <p className="text-slate-500">Disimpan tanpa ada data yang berubah.</p>
+              )}
             </div>
           </div>
         </div>

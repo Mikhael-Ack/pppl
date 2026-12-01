@@ -112,7 +112,7 @@ export default function AdminShell({
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-slate-100 text-slate-800">
       {/* Sidebar Admin (Sesuai Gambar 6.2 SD v1.1) */}
-      <aside className="w-full md:w-60 bg-[#1E3AB0] text-slate-100 flex flex-col justify-between shrink-0 border-b md:border-b-0 md:border-r border-[#2d4fd6]">
+      <aside className="w-full md:w-60 md:fixed md:inset-y-0 md:left-0 md:z-40 md:overflow-y-auto bg-[#1E3AB0] text-slate-100 flex flex-col justify-between shrink-0 border-b md:border-b-0 md:border-r border-[#2d4fd6]">
         <div>
           {/* Brand Header */}
           <div className="p-4 border-b border-[#2d4fd6] flex items-center justify-between md:block">
@@ -218,7 +218,7 @@ export default function AdminShell({
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 md:ml-60">
         {/* Top Header */}
         <header className="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

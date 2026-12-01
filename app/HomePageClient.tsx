@@ -39,7 +39,7 @@ export default function HomePageClient({ initialPackages }: HomePageClientProps)
         <Hero onOpenRegister={() => handleOpenRegister()} />
 
         {/* Section 2: Partner Marquee (Preserved) */}
-        <PartnerMarquee />
+        <PartnerMarquee packages={initialPackages} />
 
         {/* Section 3: Katalog Paket Dinamis (UI-01) */}
         <PackageList

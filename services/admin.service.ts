@@ -1,7 +1,112 @@
 import { supabase } from '@/lib/supabase';
 import { PaketItem, KeberangkatanItem } from '@/types/package.types';
 import { PengajuanItem } from '@/types/pengajuan.types';
-import { recordAdminLog } from './log.service';
+import { recordAdminLog, PerubahanData } from './log.service';
+
+const LABEL_KOLOM: Record<string, string> = {
+  kode_paket: 'Kode paket',
+  nama_paket: 'Nama paket',
+  program: 'Program',
+  harga: 'Harga',
+  maskapai: 'Maskapai',
+  hotel: 'Hotel',
+  durasi_hari: 'Durasi (hari)',
+  deskripsi: 'Deskripsi',
+  status_aktif: 'Aktif',
+  id_paket: 'Paket',
+  tahun: 'Tahun',
+  bulan: 'Bulan',
+  tgl_berangkat: 'Tanggal berangkat',
+  kuota: 'Kuota',
+  status: 'Status',
+  nik: 'NIK',
+  nama_lengkap: 'Nama lengkap',
+  nama_ayah: 'Nama ayah',
+  tempat_lahir: 'Tempat lahir',
+  tanggal_lahir: 'Tanggal lahir',
+  jenis_kelamin: 'Jenis kelamin',
+  alamat: 'Alamat',
+  pekerjaan: 'Pekerjaan',
+  pendidikan: 'Pendidikan',
+  no_hp: 'No. HP',
+  id_keberangkatan: 'Keberangkatan',
+  total_biaya: 'Total biaya',
+  catatan: 'Catatan',
+  status_paspor: 'Status paspor',
+  status_visa: 'Status visa',
+  status_manasik: 'Status manasik',
+  status_pengajuan: 'Status pengajuan',
+  alasan_tolak: 'Alasan penolakan',
+  status_jamaah: 'Status jamaah',
+  alasan_batal: 'Alasan pembatalan',
+  tgl_batal: 'Tanggal pembatalan',
+};
+
+const KOLOM_UANG = ['harga', 'total_biaya'];
+const KOLOM_RAHASIA = ['nik', 'no_hp'];
+
+function formatNilai(kolom: string, nilai: unknown): string {
+  if (nilai === null || nilai === undefined || nilai === '') return '(kosong)';
+  if (typeof nilai === 'boolean') return nilai ? 'Ya' : 'Tidak';
+  if (KOLOM_UANG.includes(kolom)) return `Rp ${Number(nilai).toLocaleString('id-ID')}`;
+  return String(nilai).replace(/_/g, kolom.startsWith('status') ? ' ' : '_');
+}
+
+async function labelPaket(id: unknown): Promise<string> {
+  if (!id) return '(kosong)';
+  const { data } = await supabase.from('paket').select('nama_paket').eq('id_paket', id).maybeSingle();
+  return data?.nama_paket || 'Paket tidak ditemukan';
+}
+
+async function labelKeberangkatan(id: unknown): Promise<string> {
+  if (!id) return '(kosong)';
+  const { data } = await supabase
+    .from('keberangkatan')
+    .select('tahun, tgl_berangkat, paket(nama_paket)')
+    .eq('id_keberangkatan', id)
+    .maybeSingle();
+  if (!data) return 'Jadwal tidak ditemukan';
+  const paket = data.paket as unknown as { nama_paket?: string } | null;
+  return `${paket?.nama_paket || 'Paket'} (${data.tgl_berangkat || `Tahun ${data.tahun}`})`;
+}
+
+async function ambilBaris(
+  tabel: string,
+  kolomId: string,
+  id: number
+): Promise<Record<string, any> | null> {
+  const { data } = await supabase.from(tabel).select('*').eq(kolomId, id).maybeSingle();
+  return data;
+}
+
+/** Daftar kolom yang nilainya berubah. NIK dan No. HP disamarkan agar tidak tersalin ke log. */
+async function bandingkan(
+  sebelum: Record<string, any> | null,
+  sesudah: Record<string, any>
+): Promise<PerubahanData[] | undefined> {
+  if (!sebelum) return undefined;
+  const hasil: PerubahanData[] = [];
+  for (const kolom of Object.keys(sesudah)) {
+    const lama = sebelum[kolom] ?? '';
+    const baru = sesudah[kolom] ?? '';
+    const sama = KOLOM_UANG.includes(kolom)
+      ? Number(lama) === Number(baru)
+      : String(lama) === String(baru);
+    if (sama) continue;
+    const tampil = async (nilai: unknown) => {
+      if (kolom === 'id_paket') return labelPaket(nilai);
+      if (kolom === 'id_keberangkatan') return labelKeberangkatan(nilai);
+      if (KOLOM_RAHASIA.includes(kolom) && nilai) return `••••${String(nilai).slice(-4)}`;
+      return formatNilai(kolom, nilai);
+    };
+    hasil.push({
+      kolom: LABEL_KOLOM[kolom] || kolom,
+      sebelum: await tampil(lama),
+      sesudah: await tampil(baru),
+    });
+  }
+  return hasil;
+}
 
 export interface AdminUser {
   id_admin: number;
@@ -277,6 +382,7 @@ export async function deleteAdminAccount(
   }
 
   try {
+    const akun = await ambilBaris('admin', 'id_admin', id_admin);
     const { error } = await supabase
       .from('admin')
       .delete()
@@ -287,7 +393,7 @@ export async function deleteAdminAccount(
     await recordAdminLog({
       aksi: 'HAPUS_ADMIN',
       modul: 'M1.1 Akun Admin',
-      detail: `Menghapus akun admin #${id_admin}.`,
+      detail: `Menghapus akun admin ${akun?.username || ''}.`,
     });
 
     return { success: true };
@@ -411,6 +517,7 @@ export async function savePaketAdmin(
     };
 
     if (input.id_paket) {
+      const lama = await ambilBaris('paket', 'id_paket', input.id_paket);
       const { data, error } = await supabase
         .from('paket')
         .update(payload)
@@ -427,7 +534,8 @@ export async function savePaketAdmin(
       await recordAdminLog({
         aksi: 'UBAH_PAKET',
         modul: 'M2.2 Paket',
-        detail: `Memperbarui paket ${kode} (${nama}) - Harga Rp ${Number(input.harga).toLocaleString('id-ID')}.`,
+        detail: `Memperbarui paket ${kode} (${nama}).`,
+        perubahan: await bandingkan(lama, payload),
       });
       return { success: true, data: data[0] as PaketItem };
     } else {
@@ -520,6 +628,7 @@ export async function deletePaketAdmin(
       .eq('id_paket', id_paket);
 
     // 4. Hapus paket
+    const namaPaket = await labelPaket(id_paket);
     const { error: delPkgErr } = await supabase
       .from('paket')
       .delete()
@@ -532,7 +641,7 @@ export async function deletePaketAdmin(
     await recordAdminLog({
       aksi: 'HAPUS_PAKET',
       modul: 'M2.2 Paket',
-      detail: `Menghapus paket #${id_paket} beserta jadwal keberangkatan kosong terkait.`,
+      detail: `Menghapus paket ${namaPaket} beserta jadwal keberangkatan kosong terkait.`,
     });
     return { success: true };
   } catch (err: any) {
@@ -544,6 +653,7 @@ export async function togglePaketStatusAdmin(
   id_paket: number,
   status_aktif: boolean
 ): Promise<{ success: boolean; error?: string }> {
+  const lama = await ambilBaris('paket', 'id_paket', id_paket);
   const { data, error } = await supabase
     .from('paket')
     .update({ status_aktif })
@@ -557,6 +667,12 @@ export async function togglePaketStatusAdmin(
       error: 'Gagal mengubah status: Izin RLS UPDATE pada tabel paket belum aktif di Supabase',
     };
   }
+  await recordAdminLog({
+    aksi: 'UBAH_PAKET',
+    modul: 'M2.2 Paket',
+    detail: `Mengubah status aktif paket ${lama?.nama_paket || ''}.`,
+    perubahan: await bandingkan(lama, { status_aktif }),
+  });
   return { success: true };
 }
 
@@ -698,6 +814,7 @@ export async function saveKeberangkatanAdmin(
   };
 
   if (input.id_keberangkatan) {
+    const lama = await ambilBaris('keberangkatan', 'id_keberangkatan', input.id_keberangkatan);
     const { data, error } = await supabase
       .from('keberangkatan')
       .update(payload)
@@ -713,7 +830,8 @@ export async function saveKeberangkatanAdmin(
     await recordAdminLog({
       aksi: 'UBAH_JADWAL',
       modul: 'M7.1 Jadwal',
-      detail: `Memperbarui jadwal #${input.id_keberangkatan} (${payload.tgl_berangkat || `Tahun ${payload.tahun}`}, kuota ${payload.kuota}).`,
+      detail: `Memperbarui jadwal ${await labelKeberangkatan(input.id_keberangkatan)}.`,
+      perubahan: await bandingkan(lama, payload),
     });
   } else {
     const { error } = await supabase.from('keberangkatan').insert([payload]);
@@ -721,7 +839,7 @@ export async function saveKeberangkatanAdmin(
     await recordAdminLog({
       aksi: 'TAMBAH_JADWAL',
       modul: 'M7.1 Jadwal',
-      detail: `Menambahkan jadwal baru untuk paket #${payload.id_paket} (${payload.tgl_berangkat || `Tahun ${payload.tahun}`}, kuota ${payload.kuota}).`,
+      detail: `Menambahkan jadwal baru untuk paket ${await labelPaket(payload.id_paket)} (${payload.tgl_berangkat || `Tahun ${payload.tahun}`}, kuota ${payload.kuota}).`,
     });
   }
 
@@ -745,6 +863,7 @@ export async function deleteKeberangkatanAdmin(
       };
     }
 
+    const namaJadwal = await labelKeberangkatan(id_keberangkatan);
     const { error } = await supabase
       .from('keberangkatan')
       .delete()
@@ -755,7 +874,7 @@ export async function deleteKeberangkatanAdmin(
     await recordAdminLog({
       aksi: 'HAPUS_JADWAL',
       modul: 'M7.1 Jadwal',
-      detail: `Menghapus jadwal keberangkatan #${id_keberangkatan}.`,
+      detail: `Menghapus jadwal keberangkatan ${namaJadwal}.`,
     });
 
     return { success: true };
@@ -794,6 +913,7 @@ export async function pindahkanJamaahKeberangkatanAdmin(
     return { success: false, error: 'Kuota keberangkatan tujuan sudah penuh' };
   }
 
+  const lama = await ambilBaris('jamaah', 'id_jamaah', id_jamaah);
   const { data, error } = await supabase
     .from('jamaah')
     .update({ id_keberangkatan: target_id_keberangkatan })
@@ -807,6 +927,12 @@ export async function pindahkanJamaahKeberangkatanAdmin(
       error: 'Gagal memindahkan jamaah',
     };
   }
+  await recordAdminLog({
+    aksi: 'UBAH_JAMAAH',
+    modul: 'M7.2 Kelompok Jamaah',
+    detail: `Memindahkan jadwal jamaah ${lama?.nama_lengkap || ''}.`,
+    perubahan: await bandingkan(lama, { id_keberangkatan: target_id_keberangkatan }),
+  });
   return { success: true };
 }
 
@@ -874,6 +1000,7 @@ export async function updateStatusPengajuanAdmin(
     alasan_tolak: status_baru === 'ditolak' ? alasan_tolak!.trim() : null,
   };
 
+  const lama = await ambilBaris('pengajuan', 'id_pengajuan', id_pengajuan);
   const { data, error } = await supabase
     .from('pengajuan')
     .update(payload)
@@ -888,7 +1015,8 @@ export async function updateStatusPengajuanAdmin(
   await recordAdminLog({
     aksi: status_baru === 'ditolak' ? 'TOLAK_PENGAJUAN' : 'UBAH_PENGAJUAN',
     modul: 'M3.2 Pengajuan',
-    detail: `Mengubah status pengajuan #${id_pengajuan} menjadi '${status_baru}'${alasan_tolak ? ` (Alasan: ${alasan_tolak.trim()})` : ''}.`,
+    detail: `Mengubah status pengajuan ${lama?.nama_lengkap || ''} menjadi '${status_baru}'.`,
+    perubahan: await bandingkan(lama, payload),
   });
 
   return { success: true };
@@ -912,6 +1040,7 @@ export async function deletePengajuanAdmin(
       };
     }
 
+    const lama = await ambilBaris('pengajuan', 'id_pengajuan', id_pengajuan);
     const { error } = await supabase
       .from('pengajuan')
       .delete()
@@ -921,7 +1050,7 @@ export async function deletePengajuanAdmin(
     await recordAdminLog({
       aksi: 'HAPUS_PENGAJUAN',
       modul: 'M3.2 Pengajuan',
-      detail: `Menghapus data pengajuan #${id_pengajuan}.`,
+      detail: `Menghapus data pengajuan ${lama?.nama_lengkap || ''}.`,
     });
     return { success: true };
   } catch (err: any) {
@@ -1196,6 +1325,7 @@ export async function saveJamaahAdmin(
 
     if (input.id_jamaah) {
       // Mode Ubah
+      const lama = await ambilBaris('jamaah', 'id_jamaah', input.id_jamaah);
       const { data, error } = await supabase
         .from('jamaah')
         .update(commonPayload)
@@ -1213,7 +1343,8 @@ export async function saveJamaahAdmin(
       await recordAdminLog({
         aksi: 'UBAH_JAMAAH',
         modul: 'M6.1 Jamaah',
-        detail: `Memperbarui data jamaah #${input.id_jamaah} (${nama}).`,
+        detail: `Memperbarui data jamaah ${nama}.`,
+        perubahan: await bandingkan(lama, commonPayload),
       });
 
       return { success: true, data: data as JamaahItem };
@@ -1288,7 +1419,7 @@ export async function saveJamaahAdmin(
       await recordAdminLog({
         aksi: 'TAMBAH_JAMAAH',
         modul: 'M6.1 Jamaah',
-        detail: `Mendaftarkan jamaah baru ${noJamaah} (${nama}) pada keberangkatan #${idKeb}.`,
+        detail: `Mendaftarkan jamaah baru ${noJamaah} (${nama}) pada keberangkatan ${await labelKeberangkatan(idKeb)}.`,
       });
 
       return { success: true, data: data as JamaahItem };
@@ -1317,6 +1448,7 @@ export async function batalkanJamaahAdmin(
   }
 
   const todayStr = new Date().toISOString().slice(0, 10);
+  const lama = await ambilBaris('jamaah', 'id_jamaah', id_jamaah);
   const { data, error } = await supabase
     .from('jamaah')
     .update({
@@ -1335,7 +1467,8 @@ export async function batalkanJamaahAdmin(
     await recordAdminLog({
       aksi: 'BATAL_JAMAAH',
       modul: 'M6.1 Jamaah',
-      detail: `Membatalkan jamaah #${id_jamaah} (Alasan: ${alasan}).`,
+      detail: `Membatalkan jamaah ${lama?.nama_lengkap || ''}.`,
+      perubahan: await bandingkan(lama, { status_jamaah: 'batal', alasan_batal: alasan, tgl_batal: todayStr }),
     });
 
     return { success: true };
@@ -1376,6 +1509,7 @@ export async function aktifkanKembaliJamaahAdmin(
     };
   }
 
+  const lama = await ambilBaris('jamaah', 'id_jamaah', id_jamaah);
   const { data, error } = await supabase
     .from('jamaah')
     .update({
@@ -1390,6 +1524,13 @@ export async function aktifkanKembaliJamaahAdmin(
   if (!data || data.length === 0) {
     return { success: false, error: 'Gagal mengaktifkan kembali jamaah' };
   }
+
+  await recordAdminLog({
+    aksi: 'UBAH_JAMAAH',
+    modul: 'M6.1 Jamaah',
+    detail: `Mengaktifkan kembali jamaah ${lama?.nama_lengkap || ''}.`,
+    perubahan: await bandingkan(lama, { status_jamaah: 'aktif', alasan_batal: null, tgl_batal: null }),
+  });
 
   return { success: true };
 }
@@ -1489,7 +1630,7 @@ export async function catatPembayaranAdmin(
       await Promise.all([
         supabase
           .from('jamaah')
-          .select('id_jamaah, status_jamaah, total_biaya')
+          .select('id_jamaah, nama_lengkap, status_jamaah, total_biaya')
           .eq('id_jamaah', idJamaah)
           .maybeSingle(),
         supabase
@@ -1563,7 +1704,7 @@ export async function catatPembayaranAdmin(
     await recordAdminLog({
       aksi: 'CATAT_PEMBAYARAN',
       modul: 'M8.1 Pembayaran',
-      detail: `Mencatat pembayaran ${metode.toUpperCase()} Rp ${jumlah.toLocaleString('id-ID')} untuk jamaah #${idJamaah} (Sisa: Rp ${sisaTerbaru.toLocaleString('id-ID')}, Status: ${statusTerbaru}).`,
+      detail: `Mencatat pembayaran ${metode.toUpperCase()} Rp ${jumlah.toLocaleString('id-ID')} untuk jamaah ${jamaah.nama_lengkap} (Sisa: Rp ${sisaTerbaru.toLocaleString('id-ID')}, Status: ${statusTerbaru}).`,
     });
 
     return {
