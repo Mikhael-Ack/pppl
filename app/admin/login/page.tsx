@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
               <span>UI-06 &bull; Modul M1.1</span>
             </div>
             <h1 className="text-lg font-bold tracking-tight text-white">
-              Darunnisa Hajj &amp; Umrah
+              Darunnisa Haji &amp; Umrah
             </h1>
             <p className="text-xs text-blue-200/80">
               Dasbor Admin / Staf Operasional

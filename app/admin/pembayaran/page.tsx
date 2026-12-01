@@ -565,7 +565,7 @@ export default function AdminPembayaranPage() {
               const j = item.jamaah;
               const sisa = j.sisa_pembayaran ?? j.total_biaya;
               const waText = encodeURIComponent(
-                `Assalamu'alaikum ${j.nama_lengkap}, kami dari Yayasan Darunnisa Travel mengingatkan sisa pembayaran paket ${
+                `Assalamu'alaikum ${j.nama_lengkap}, kami dari Yayasan Darunnisa mengingatkan sisa pembayaran paket ${
                   j.keberangkatan?.paket?.nama_paket || 'Umrah/Haji'
                 } sebesar ${formatRupiah(sisa)} (tenggat ${item.labelTenggat}: ${
                   item.dueDateStr

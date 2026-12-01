@@ -19,7 +19,7 @@ export default function Hero({}: HeroProps) {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance leading-[1.15] text-slate-100">
-              Darunnisa Hajj &amp; Umrah Travel
+              Darunnisa Haji &amp; Umrah
             </h1>
 
             <p className="text-blue-100/90 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl text-pretty font-normal">
@@ -70,9 +70,9 @@ export default function Hero({}: HeroProps) {
 
               <div className="col-span-2 sm:col-span-1">
                 <div className="text-xl sm:text-2xl font-bold font-mono tracking-tight text-amber-300 tabular-nums">
-                  Resmi Kemenag
+                  Berizin Resmi
                 </div>
-                <div className="text-blue-100/80 text-[11px] mt-0.5">PPIU 9120204920726-0001 &bull; PIHK 12680004727420003</div>
+                <div className="text-blue-100/80 text-[11px] mt-0.5">Terdaftar PPIU &amp; PIHK Kemenag RI</div>
               </div>
             </div>
           </div>

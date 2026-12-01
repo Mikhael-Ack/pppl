@@ -27,7 +27,7 @@ export default function ChatbotWidget({
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'bot',
-      text: 'Assalamu’alaikum! Saya Chatbot AI Informasi Paket Darunnisa Travel (UI-05 • M5.1). Silakan tanyakan seputar paket Umrah & Haji, harga, hotel, maskapai, atau jadwal keberangkatan.',
+      text: 'Assalamu’alaikum! Saya Chatbot AI Informasi Paket Darunnisa Haji & Umrah (UI-05 • M5.1). Silakan tanyakan seputar paket Umrah & Haji, harga, hotel, maskapai, atau jadwal keberangkatan.',
     },
   ]);
 

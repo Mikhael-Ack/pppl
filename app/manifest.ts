@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Darunnisa Hajj & Umrah Travel',
+    name: 'Darunnisa Haji & Umrah',
     short_name: 'Darunnisa',
     description: 'Aplikasi Resmi Layanan Haji Khusus & Umrah Yayasan Darunnisa Berizin Kemenag RI',
     start_url: '/',

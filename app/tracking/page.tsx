@@ -1,7 +1,7 @@
 import TrackingPageClient from './TrackingPageClient';
 
 export const metadata = {
-  title: 'Tracking Status Keberangkatan Jemaah | Darunnisa Hajj & Umrah Travel',
+  title: 'Tracking Status Keberangkatan Jemaah | Darunnisa Haji & Umrah',
   description: 'Layanan pelacakan mandiri status visa, tiket, dan perlengkapan koper jemaah umrah Yayasan Darunnisa.',
 };
 

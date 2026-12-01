@@ -44,7 +44,7 @@ export default function Navbar({ onOpenRegister }: NavbarProps) {
           </div>
           <div className="min-w-0">
             <div className="font-bold text-white text-sm sm:text-base tracking-tight leading-tight truncate">
-              Darunnisa Hajj &amp; Umrah
+              Darunnisa Haji &amp; Umrah
             </div>
             <div className="text-[9px] sm:text-[10px] text-blue-200/75 tracking-wider uppercase font-medium truncate">
               Yayasan Darunnisa

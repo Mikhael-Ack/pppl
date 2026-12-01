@@ -33,7 +33,7 @@ export default function MLMatcher({
   const [waktu, setWaktu] = useState<string>('all');
   const [durasiMaks, setDurasiMaks] = useState<number>(0);
   const [fasilitas, setFasilitas] =
-    useState<PreferensiRekomendasi['fasilitas']>('ring1');
+    useState<PreferensiRekomendasi['fasilitas']>('all');
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const [appliedPref, setAppliedPref] = useState<PreferensiRekomendasi>({
@@ -41,7 +41,7 @@ export default function MLMatcher({
     program: 'all',
     waktu: 'all',
     durasi_maks: 0,
-    fasilitas: 'ring1',
+    fasilitas: 'all',
   });
 
   // Ambil daftar opsi periode waktu keberangkatan dari paket aktif
@@ -95,9 +95,8 @@ export default function MLMatcher({
           Pencocok Paket Sesuai Kebutuhan
         </h2>
         <p className="text-xs sm:text-sm text-slate-600">
-          Sistem menyaring paket aktif yang memiliki sisa kuota terbuka
-          berdasarkan batas anggaran dan menghitung skor kecocokan
-          (*content-based filtering*).
+          Atur anggaran dan kebutuhan Anda, lalu sistem mengurutkan paket
+          yang paling cocok.
         </p>
       </div>
 
@@ -165,7 +164,7 @@ export default function MLMatcher({
                 onChange={(e) => setWaktu(e.target.value)}
                 className="w-full text-xs border border-slate-200 rounded-lg p-2 bg-slate-50 focus:bg-white focus:outline-blue-800"
               >
-                <option value="all">Semua Jadwal Terbuka</option>
+                <option value="all">Semua Jadwal</option>
                 {availablePeriods.map((per) => (
                   <option key={per} value={per}>
                     Periode {per}
@@ -243,12 +242,26 @@ export default function MLMatcher({
                 {hasilRekomendasi.pesan_kosong}
               </div>
               <p className="text-[11px] text-rose-700">
-                Naikkan batas anggaran maksimal atau pilih &ldquo;Semua Program
-                / Semua Durasi&rdquo; lalu klik Cari Rekomendasi.
+                Coba naikkan batas anggaran atau pilih &ldquo;Semua Program
+                / Semua Durasi&rdquo;, lalu klik Cari Rekomendasi.
               </p>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div
+              tabIndex={0}
+              aria-label="Daftar paket rekomendasi"
+              className="space-y-3 max-h-[70vh] lg:max-h-[34rem] overflow-y-auto pr-2 focus-visible:outline-2 focus-visible:outline-blue-800"
+            >
+              {hasilRekomendasi.jadwal_ditutup && (
+                <div
+                  role="status"
+                  className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-[11px] text-amber-950 leading-relaxed"
+                >
+                  <strong>Belum ada jadwal buka yang cocok.</strong> Paket di bawah sesuai
+                  anggaran Anda, tetapi pendaftarannya sudah ditutup. Anda bisa mengirim
+                  minat untuk jadwal berikutnya.
+                </div>
+              )}
               {hasilRekomendasi.hasil.map((item, idx) => (
                 <div
                   key={item.paket.id_paket}
@@ -273,8 +286,10 @@ export default function MLMatcher({
                       <div className="text-xs font-mono font-bold text-blue-900 mt-1">
                         {formatRupiah(item.paket.harga)}{' '}
                         <span className="text-[11px] font-normal text-slate-500">
-                          &bull; {item.paket.durasi_hari} Hari &bull; Sisa{' '}
-                          {item.sisa_kuota_terbuka} Kursi
+                          &bull; {item.paket.durasi_hari} Hari &bull;{' '}
+                          {hasilRekomendasi.jadwal_ditutup
+                            ? 'Pendaftaran Ditutup'
+                            : `Sisa ${item.sisa_kuota_terbuka} Kursi`}
                         </span>
                       </div>
                     </div>
@@ -323,7 +338,11 @@ export default function MLMatcher({
                           className="inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-[11px] cursor-pointer"
                         >
                           <ClipboardCheck className="w-3 h-3" />
-                          <span>Daftar</span>
+                          <span>
+                            {hasilRekomendasi.jadwal_ditutup
+                              ? 'Minati Jadwal Berikutnya'
+                              : 'Daftar'}
+                          </span>
                         </button>
                       )}
                     </div>

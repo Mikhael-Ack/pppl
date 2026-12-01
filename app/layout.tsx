@@ -22,14 +22,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Darunnisa Hajj & Umrah Travel | Yayasan Darunnisa Resmi Kemenag RI',
+  title: 'Darunnisa Haji & Umrah | Yayasan Darunnisa Resmi Kemenag RI',
   description:
     'Penyelenggara perjalanan ibadah Umrah dan Haji Khusus resmi Yayasan Darunnisa berizin Kemenag RI (PPIU & PIHK) sejak 1991. Dilengkapi rekomendasi paket AI dan tracking dokumen berkas.',
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Darunnisa Travel',
+    title: 'Darunnisa Haji & Umrah',
   },
   icons: {
     icon: '/icons/icon-192x192.png',

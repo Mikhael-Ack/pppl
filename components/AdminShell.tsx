@@ -128,7 +128,7 @@ export default function AdminShell({
               </div>
               <div>
                 <div className="font-bold text-white text-xs sm:text-sm leading-tight">
-                  Darunnisa Travel
+                  Darunnisa Haji &amp; Umrah
                 </div>
                 <div className="text-[10px] text-amber-300 font-medium">
                   Dasbor Admin / Staf

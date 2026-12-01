@@ -37,6 +37,8 @@ export function hitungRekomendasiPaket(
 ): {
   hasil: HasilRekomendasiItem[];
   pesan_kosong: string | null;
+  /** true = tidak ada jadwal buka yang cocok; hasil berisi paket untuk peminat jadwal berikutnya */
+  jadwal_ditutup?: boolean;
 } {
   if (!pref || !pref.anggaran_maks || Number(pref.anggaran_maks) <= 0 || !pref.program) {
     return {
@@ -55,9 +57,12 @@ export function hitungRekomendasiPaket(
     return jadwalBuka.length > 0;
   });
 
+  const closedCandidates = activePackages.filter((pkg) => !openCandidates.includes(pkg));
+
+  const nilai = (kandidat: PaketItem[], ditutup: boolean) => {
   const hasil: HasilRekomendasiItem[] = [];
 
-  for (const pkg of openCandidates) {
+  for (const pkg of kandidat) {
     const hargaPaket = Number(pkg.harga);
     // 2. JIKA harga > anggaran_maks -> lewati (Flowchart Gambar 7.1 M4.1)
     if (hargaPaket > pref.anggaran_maks) {
@@ -100,7 +105,7 @@ export function hitungRekomendasiPaket(
     if (!targetWaktu || targetWaktu === 'all') {
       skor += 1;
       alasan.push(
-        `Jadwal terbuka (${
+        `${ditutup ? 'Jadwal terakhir' : 'Jadwal terbuka'} (${
           jadwalUtama?.tgl_berangkat || `Tahun ${jadwalUtama?.tahun}`
         })`
       );
@@ -198,6 +203,13 @@ export function hitungRekomendasiPaket(
     });
   }
 
+  return hasil;
+  };
+
+  let hasil = nilai(openCandidates, false);
+  const jadwalDitutup = hasil.length === 0;
+  if (jadwalDitutup) hasil = nilai(closedCandidates, true);
+
   // 3. Urutkan skor menurun (jika skor kriteria sama, urutkan skor_persen menurun lalu harga terdekat)
   hasil.sort((a, b) => {
     if (b.skor_kriteria !== a.skor_kriteria) {
@@ -220,6 +232,7 @@ export function hitungRekomendasiPaket(
   return {
     hasil,
     pesan_kosong: null,
+    jadwal_ditutup: jadwalDitutup,
   };
 }
 
