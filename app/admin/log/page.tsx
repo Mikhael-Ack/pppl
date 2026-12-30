@@ -138,8 +138,6 @@ export default function AdminLogPage() {
   return (
     <AdminShell
       title="Log Aktivitas & Akun Admin"
-      uiCode="LOG"
-      modulCode="Audit Operasional"
       subtitle="Pantau rekam jejak aktivitas setiap staf operasional dan kelola akun admin agar setiap aksi tercatat berdasarkan identitas staf masing-masing."
       actions={
         <div className="flex items-center gap-2">
@@ -241,10 +239,10 @@ export default function AdminLogPage() {
                 onChange={(e) => setFilterModul(e.target.value)}
                 className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-blue-800"
               >
-                <option value="all">Semua Modul ({logs.length})</option>
+                <option value="all">Semua Menu ({logs.length})</option>
                 {uniqueModuls.map((m) => (
                   <option key={m} value={m}>
-                    {m}
+                    {m.replace(/^M\d+\.\d+\s*/, '')}
                   </option>
                 ))}
               </select>
@@ -259,7 +257,6 @@ export default function AdminLogPage() {
                   <tr className="bg-[#1E3AB0] text-white border-b border-[#2d4fd6]">
                     <th className="py-3.5 px-4 font-semibold">Waktu</th>
                     <th className="py-3.5 px-4 font-semibold">Admin</th>
-                    <th className="py-3.5 px-4 font-semibold">Modul</th>
                     <th className="py-3.5 px-4 font-semibold">Aksi</th>
                     <th className="py-3.5 px-4 font-semibold">Keterangan Aktivitas</th>
                   </tr>
@@ -267,13 +264,13 @@ export default function AdminLogPage() {
                 <tbody className="divide-y divide-slate-200">
                   {loading ? (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-slate-500">
+                      <td colSpan={4} className="py-10 text-center text-slate-500">
                         Memuat log aktivitas admin...
                       </td>
                     </tr>
                   ) : filtered.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-slate-500">
+                      <td colSpan={4} className="py-10 text-center text-slate-500">
                         <div className="flex flex-col items-center gap-1.5">
                           <History className="w-6 h-6 text-slate-400" />
                           <span className="font-semibold">Belum ada aktivitas tercatat</span>
@@ -296,9 +293,6 @@ export default function AdminLogPage() {
                           <div className="text-[10px] font-mono text-slate-500">
                             @{item.username}
                           </div>
-                        </td>
-                        <td className="py-3 px-4 whitespace-nowrap font-mono font-semibold text-blue-900">
-                          {item.modul}
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap">
                           <span

@@ -519,7 +519,7 @@ export async function answerWithGroundedRAG(
     ) {
       return {
         reply:
-          'Untuk mendaftar, klik tombol "Daftar Online" (UI-03) dan isi nama, jenis kelamin, nomor WhatsApp, alamat, serta paket yang diminati. Anda akan menerima kode pengajuan (DRN-REG-xxxx) yang dapat dipantau pada menu "Lacak Pengajuan" (UI-14).',
+          'Untuk mendaftar, klik tombol "Daftar Online" dan isi nama, jenis kelamin, nomor WhatsApp, alamat, serta paket yang diminati. Anda akan menerima kode pengajuan (DRN-REG-xxxx) yang dapat dipantau pada menu "Lacak Pengajuan".',
         contextUsed: rag.contextText,
         isFallback: false,
       };

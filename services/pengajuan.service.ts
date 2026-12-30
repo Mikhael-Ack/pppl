@@ -118,7 +118,7 @@ export async function trackPengajuan(query: string): Promise<PengajuanItem | nul
 
     let filterBuilder = supabase.from('pengajuan').select('*, paket(*)');
 
-    if (upper.startsWith('DRN-') || upper.includes('REG')) {
+    if (/^DRN-/.test(upper)) {
       filterBuilder = filterBuilder.ilike('kode_pengajuan', upper);
     } else if (digitsOnly.length >= 8) {
       // Normalisasi varian nomor HP Indonesia: 08... vs 628... vs +628...
@@ -133,9 +133,9 @@ export async function trackPengajuan(query: string): Promise<PengajuanItem | nul
         `no_hp.eq.${cleaned},no_hp.eq.${digitsOnly},no_hp.eq.${local08},no_hp.eq.${intl62},no_hp.eq.+${intl62},kode_pengajuan.ilike.${upper}`
       );
     } else {
-      filterBuilder = filterBuilder.or(
-        `kode_pengajuan.ilike.${upper},no_hp.eq.${cleaned}`
-      );
+      // Nama harus sama persis (tanpa membedakan huruf besar/kecil) agar data orang lain tidak bisa ditebak-tebak
+      const nama = cleaned.replace(/\s+/g, ' ').replace(/[\\%_*]/g, '\\$&');
+      filterBuilder = filterBuilder.ilike('nama_lengkap', nama);
     }
 
     const { data, error } = await filterBuilder

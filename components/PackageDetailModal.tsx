@@ -1,5 +1,6 @@
 'use client';
 
+import { barisHotel } from '@/utils/formatters';
 import { X, Calendar, Plane, Building2, Clock, Users, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
@@ -113,7 +114,7 @@ export default function PackageDetailModal({
                 <Building2 className="w-4 h-4 text-blue-700 shrink-0" />
                 <span>Akomodasi Hotel</span>
               </div>
-              <p className="text-slate-700 pl-6 leading-relaxed">{paket.hotel}</p>
+              <p className="text-slate-700 pl-6 leading-relaxed whitespace-pre-line">{barisHotel(paket.hotel)}</p>
             </div>
           </div>
 

@@ -285,11 +285,15 @@ export async function loginAdmin(
   }
 
   try {
-    const { data, error } = await supabase
+    // Boleh login pakai nama pendek: "ersi" cocok dengan username "admin_ersi"
+    const kandidat = [username, `admin_${username}`, `staf_${username}`];
+    const { data: daftar, error } = await supabase
       .from('admin')
       .select('id_admin, username, password_hash, nama_lengkap')
-      .eq('username', username)
-      .maybeSingle();
+      .in('username', kandidat);
+    const data = kandidat
+      .map((k) => daftar?.find((a) => a.username === k))
+      .find(Boolean);
 
     if (error || !data) {
       return { success: false, error: 'Username atau password salah' };
@@ -1578,6 +1582,36 @@ export async function aktifkanKembaliJamaahAdmin(
     modul: 'M6.1 Jamaah',
     detail: `Mengaktifkan kembali jamaah ${lama?.nama_lengkap || ''}.`,
     perubahan: await bandingkan(lama, { status_jamaah: 'aktif', alasan_batal: null, tgl_batal: null }),
+  });
+
+  return { success: true };
+}
+
+export async function hapusJamaahAdmin(
+  id_jamaah: number
+): Promise<{ success: boolean; error?: string }> {
+  const lama = await ambilBaris('jamaah', 'id_jamaah', id_jamaah);
+
+  const { error: errBayar } = await supabase
+    .from('pembayaran')
+    .delete()
+    .eq('id_jamaah', id_jamaah);
+  if (errBayar) return { success: false, error: errBayar.message };
+
+  const { data, error } = await supabase
+    .from('jamaah')
+    .delete()
+    .eq('id_jamaah', id_jamaah)
+    .select('id_jamaah');
+  if (error) return { success: false, error: error.message };
+  if (!data || data.length === 0) {
+    return { success: false, error: 'Gagal menghapus data jamaah' };
+  }
+
+  await recordAdminLog({
+    aksi: 'HAPUS_JAMAAH',
+    modul: 'M6.1 Jamaah',
+    detail: `Menghapus permanen jamaah ${lama?.nama_lengkap || ''} beserta riwayat pembayarannya.`,
   });
 
   return { success: true };

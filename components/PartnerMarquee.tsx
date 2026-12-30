@@ -1,4 +1,5 @@
 import { ShieldCheck, Plane, Building2 } from 'lucide-react';
+import { barisHotel } from '@/utils/formatters';
 import { PaketItem } from '@/types/package.types';
 
 /** Deretan maskapai & hotel diambil dari data paket aktif, bukan daftar tetap */
@@ -14,7 +15,7 @@ function susunDaftar(packages: PaketItem[]) {
     }
 
     // "Makkah: X/setaraf (bintang 3) | Madinah: Y" -> nama hotel per kota
-    for (const bagian of (pkg.hotel || '').split('|')) {
+    for (const bagian of barisHotel(pkg.hotel).split('\n')) {
       const cocok = /^\s*(Makkah|Madinah)\s*:\s*(.+)$/i.exec(bagian);
       if (!cocok) continue;
       const nama = cocok[2]

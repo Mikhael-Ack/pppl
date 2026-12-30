@@ -46,7 +46,7 @@ export default function ChatbotWidget({
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'bot',
-      text: 'Assalamu’alaikum! Saya Chatbot AI Informasi Paket Darunnisa Haji & Umrah (UI-05 • M5.1). Silakan tanyakan seputar paket Umrah & Haji, harga, hotel, maskapai, atau jadwal keberangkatan.',
+      text: 'Assalamu’alaikum! Saya Chatbot AI Informasi Paket Darunnisa Haji & Umrah. Silakan tanyakan seputar paket Umrah & Haji, harga, hotel, maskapai, atau jadwal keberangkatan.',
     },
   ]);
 
@@ -169,9 +169,6 @@ export default function ChatbotWidget({
                   <span>Chatbot AI Info Paket</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                 </div>
-                <div className="text-[10px] text-blue-200/80">
-                  LLM API + RAG Katalog Live (UI-05 &bull; M5.1)
-                </div>
               </div>
             </div>
             <button
@@ -231,7 +228,7 @@ export default function ChatbotWidget({
                           className="inline-flex items-center gap-1 bg-amber-400 text-slate-950 font-bold px-2.5 py-1 rounded-lg text-[10px] cursor-pointer"
                         >
                           <ClipboardCheck className="w-3 h-3" />
-                          <span>Ajukan Minat (UI-03)</span>
+                          <span>Ajukan Minat</span>
                         </button>
                       )}
                     </div>

@@ -54,13 +54,13 @@ export default function HomePageClient({ initialPackages }: HomePageClientProps)
             <div className="space-y-2 text-center md:text-left">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-[#2949cf] border border-[#4366eb] px-3 py-0.5 rounded-full uppercase">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Pendaftaran Awal Bebas Ribet (UI-03)</span>
+                <span>Pendaftaran Awal Bebas Ribet</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Siap Melaksanakan Ibadah Umrah &amp; Haji Khusus?
+                Siap Melaksanakan Ibadah Umrah &amp; Haji?
               </h3>
               <p className="text-xs text-blue-100/85 max-w-xl leading-relaxed">
-                Kunci kuota kursi Anda sekarang tanpa dokumen sensitif di awal. Cukup isi nama, nomor WhatsApp, dan pilihan paket Anda, staf Yayasan Darunnisa akan memproses reservasi Anda.
+                Wujudkan perjalanan ibadah Anda bersama Yayasan Darunnisa. Amankan kursi keberangkatan dengan mudah, cukup isi data diri singkat dan pilih paket yang Anda inginkan. Tim kami siap membantu proses reservasi Anda.
               </p>
             </div>
             <button

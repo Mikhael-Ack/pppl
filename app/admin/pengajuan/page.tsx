@@ -137,8 +137,6 @@ export default function AdminPengajuanPage() {
   return (
     <AdminShell
       title="Pengajuan Masuk"
-      uiCode="UI-08"
-      modulCode="M3.2"
       subtitle="Kelola pengajuan pendaftaran daring, perbarui status komunikasi, catat alasan penolakan, atau teruskan menjadi data jamaah."
     >
       {toastMsg && (
@@ -338,7 +336,7 @@ export default function AdminPengajuanPage() {
           </table>
         </div>
         <div className="bg-slate-50 px-4 py-3 border-t border-slate-200 text-[11px] text-slate-500">
-          Aturan M3.2: Status <strong>&ldquo;Diproses&rdquo;</strong> tidak dapat dipilih manual; klik <strong>&ldquo;Daftarkan&rdquo;</strong> untuk membuka form Tambah Jamaah (UI-10) dengan data terisi. Pengajuan yang ditolak dapat dibuka kembali dengan mengubah status ke <strong>&ldquo;Dihubungi&rdquo;</strong>.
+          Status <strong>&ldquo;Diproses&rdquo;</strong> tidak dapat dipilih manual; klik <strong>&ldquo;Daftarkan&rdquo;</strong> untuk membuka form Tambah Jamaah dengan data terisi. Pengajuan yang ditolak dapat dibuka kembali dengan mengubah status ke <strong>&ldquo;Dihubungi&rdquo;</strong>.
         </div>
       </div>
 
@@ -349,7 +347,7 @@ export default function AdminPengajuanPage() {
             <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Konfirmasi Penolakan (M3.2 &bull; UI-08)
+                  Konfirmasi Penolakan
                 </span>
                 <h3 className="text-base font-bold">
                   Tolak Pengajuan &mdash; {rejectTarget.nama_lengkap}
@@ -383,7 +381,7 @@ export default function AdminPengajuanPage() {
                 <p className="text-[11px] text-slate-500 mt-1">
                   Catatan ini akan ditampilkan kepada calon jemaah saat melacak kode{' '}
                   <strong className="font-mono">{rejectTarget.kode_pengajuan}</strong>{' '}
-                  pada layar Pelacakan Pengajuan (UI-14).
+                  pada layar Pelacakan Pengajuan.
                 </p>
               </div>
 

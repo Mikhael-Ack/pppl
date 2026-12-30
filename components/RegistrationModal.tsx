@@ -124,7 +124,7 @@ export default function RegistrationModal({
         <div className="sticky top-0 bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-start justify-between gap-4 z-10">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-[#2949cf] border border-[#3b5ee6] px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
-              <span>Formulir Daring (UI-03)</span>
+              <span>Formulir Daring</span>
               <span>&bull;</span>
               <span>Yayasan Darunnisa</span>
             </div>
@@ -366,7 +366,7 @@ export default function RegistrationModal({
             </div>
 
             <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-[11px] text-blue-950 leading-relaxed">
-              Data identitas lengkap (NIK, nama ayah, tempat/tanggal lahir) dan pemeriksaan berkas fisik (KTP, paspor) dilakukan di kantor Yayasan Darunnisa.
+              Data identitas lengkap (NIK, nama ayah, tempat/tanggal lahir) dan pemeriksaan berkas fisik dilakukan di kantor Yayasan Darunnisa.
             </div>
 
             {/* Action Buttons */}

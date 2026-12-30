@@ -1,5 +1,6 @@
 'use client';
 
+import { barisHotel } from '@/utils/formatters';
 import { PaketItem } from '@/types/package.types';
 import { formatRupiah } from '@/utils/formatters';
 import { adaJadwalBuka } from '@/utils/jadwal';
@@ -82,7 +83,7 @@ export default function PackageCard({ pkg, onViewDetail, onRegister }: PackageCa
         <div className="space-y-2 text-xs text-slate-600 pt-1">
           <div className="flex items-start gap-2">
             <Building2 className="w-3.5 h-3.5 text-blue-800 shrink-0 mt-0.5" />
-            <span className="line-clamp-2 leading-relaxed">{pkg.hotel}</span>
+            <span className="line-clamp-3 leading-relaxed whitespace-pre-line">{barisHotel(pkg.hotel)}</span>
           </div>
           {jadwal && (
             <div className="flex items-center gap-2 text-blue-900 font-medium">

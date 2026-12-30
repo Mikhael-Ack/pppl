@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { loginAdmin, getAdminSession } from '@/services/admin.service';
-import { Lock, User, AlertCircle, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { Lock, User, AlertCircle, ArrowLeft } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -46,20 +46,16 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         {/* Top Banner */}
         <div className="bg-[#1E3AB0] text-white p-6 text-center border-b border-[#2d4fd6] space-y-2">
-          <div className="w-12 h-12 rounded-xl bg-white p-1 border border-blue-900/60 shadow-md flex items-center justify-center mx-auto overflow-hidden">
+          <div className="w-24 h-24 rounded-2xl bg-white p-1 border border-blue-900/60 shadow-md flex items-center justify-center mx-auto overflow-hidden">
             <Image
               src="/images/logo-darunnisa.jpg"
               alt="Logo Yayasan Darunnisa"
-              width={44}
-              height={44}
+              width={88}
+              height={88}
               className="w-full h-full object-contain"
             />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-amber-300 bg-[#2949cf] border border-[#3b5ee6] px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
-              <ShieldCheck className="w-3 h-3" />
-              <span>UI-06 &bull; Modul M1.1</span>
-            </div>
             <h1 className="text-lg font-bold tracking-tight text-white">
               Darunnisa Haji &amp; Umrah
             </h1>

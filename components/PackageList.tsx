@@ -64,7 +64,7 @@ export default function PackageList({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <span className="text-xs font-semibold text-blue-800 uppercase tracking-wider block mb-1">
-            Katalog Resmi (UI-01)
+            Katalog Resmi
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Jadwal Paket Umrah &amp; Haji Khusus Darunnisa

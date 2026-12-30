@@ -7,9 +7,10 @@ import {
   getAllJamaahAdmin,
   batalkanJamaahAdmin,
   aktifkanKembaliJamaahAdmin,
+  hapusJamaahAdmin,
   JamaahItem,
 } from '@/services/admin.service';
-import { formatRupiah } from '@/utils/formatters';
+import { formatRupiah, labelStatus } from '@/utils/formatters';
 import {
   Plus,
   Search,
@@ -18,6 +19,7 @@ import {
   Pencil,
   CreditCard,
   Ban,
+  Trash2,
   RotateCcw,
   CheckCircle2,
   AlertCircle,
@@ -57,6 +59,9 @@ export default function AdminJamaahPage() {
   // Notifikasi
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const [hapusTarget, setHapusTarget] = useState<JamaahItem | null>(null);
+  const [menghapus, setMenghapus] = useState(false);
 
   // Modal Batalkan Jamaah (M6.1)
   const [batalTarget, setBatalTarget] = useState<JamaahItem | null>(null);
@@ -151,6 +156,24 @@ export default function AdminJamaahPage() {
     await loadData();
   };
 
+  const handleHapus = async () => {
+    if (!hapusTarget) return;
+    setMenghapus(true);
+    setErrorMsg(null);
+    const res = await hapusJamaahAdmin(hapusTarget.id_jamaah);
+    setMenghapus(false);
+    const nama = hapusTarget.nama_lengkap;
+    setHapusTarget(null);
+    if (!res.success) {
+      setErrorMsg(res.error || 'Gagal menghapus data jamaah');
+      return;
+    }
+    setExpandedId(null);
+    setToastMsg(`Data jamaah ${nama} berhasil dihapus.`);
+    setTimeout(() => setToastMsg(null), 4000);
+    await loadData();
+  };
+
   const formatPeriodeBerangkat = (j: JamaahItem) => {
     const keb = j.keberangkatan;
     if (!keb) return '-';
@@ -163,9 +186,7 @@ export default function AdminJamaahPage() {
   return (
     <AdminShell
       title="Data Jamaah"
-      uiCode="UI-09"
-      modulCode="M6.1, M6.2"
-      subtitle="Cari, lihat detail data diri & checklist administrasi (paspor, visa, manasik), ubah data, atau batalkan jamaah."
+      subtitle="Cari, lihat detail data diri & checklist administrasi (paspor, visa, manasik), ubah data, batalkan, atau hapus jamaah."
       actions={
         <Link
           href="/admin/jamaah/form"
@@ -461,6 +482,15 @@ export default function AdminJamaahPage() {
                                     {j.no_hp}
                                   </strong>
                                 </div>
+
+                                <div className="sm:col-span-3">
+                                  <span className="text-[11px] text-slate-500 block">
+                                    Catatan
+                                  </span>
+                                  <strong className="text-slate-900 block whitespace-pre-wrap break-all">
+                                    {j.catatan || '-'}
+                                  </strong>
+                                </div>
                               </div>
 
                               {/* Checklist Administrasi & Ringkasan Biaya */}
@@ -469,24 +499,24 @@ export default function AdminJamaahPage() {
                                   <span className="text-[10px] text-slate-500 block">
                                     Status paspor
                                   </span>
-                                  <strong className="text-blue-950 font-mono">
-                                    {j.status_paspor || 'menunggu_berkas'}
+                                  <strong className="text-blue-950">
+                                    {labelStatus(j.status_paspor || 'menunggu_berkas')}
                                   </strong>
                                 </div>
                                 <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200">
                                   <span className="text-[10px] text-slate-500 block">
                                     Status visa
                                   </span>
-                                  <strong className="text-blue-950 font-mono">
-                                    {j.status_visa || 'belum_diajukan'}
+                                  <strong className="text-blue-950">
+                                    {labelStatus(j.status_visa || 'belum_diajukan')}
                                   </strong>
                                 </div>
                                 <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200">
                                   <span className="text-[10px] text-slate-500 block">
                                     Status manasik
                                   </span>
-                                  <strong className="text-blue-950 font-mono">
-                                    {j.status_manasik || 'belum_manasik'}
+                                  <strong className="text-blue-950">
+                                    {labelStatus(j.status_manasik || 'belum_manasik')}
                                   </strong>
                                 </div>
                                 <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200">
@@ -512,9 +542,8 @@ export default function AdminJamaahPage() {
 
                               {/* Action Buttons pada Detail Jamaah */}
                               <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                                <span className="text-[11px] text-slate-500">
-                                  Tgl. Daftar: <strong className="font-mono">{j.tgl_daftar}</strong>
-                                  {j.catatan ? ` • Catatan: ${j.catatan}` : ''}
+                                <span className="text-[13px] text-slate-500">
+                                  Tanggal Daftar: <strong className="font-mono">{j.tgl_daftar}</strong>
                                 </span>
                                 <div className="flex flex-wrap items-center gap-2">
                                   <Link
@@ -522,14 +551,14 @@ export default function AdminJamaahPage() {
                                     className="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-950 border border-blue-200 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors"
                                   >
                                     <CreditCard className="w-3.5 h-3.5" />
-                                    <span>Pembayaran (UI-11)</span>
+                                    <span>Pembayaran</span>
                                   </Link>
                                   <Link
                                     href={`/admin/jamaah/form?id_jamaah=${j.id_jamaah}`}
                                     className="inline-flex items-center gap-1.5 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors"
                                   >
                                     <Pencil className="w-3.5 h-3.5" />
-                                    <span>Ubah (UI-10)</span>
+                                    <span>Ubah</span>
                                   </Link>
                                   {j.status_jamaah === 'aktif' ? (
                                     <button
@@ -554,6 +583,14 @@ export default function AdminJamaahPage() {
                                       <span>Aktifkan Kembali</span>
                                     </button>
                                   )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setHapusTarget(j)}
+                                    className="inline-flex items-center gap-1.5 bg-rose-700 hover:bg-rose-800 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <span>Hapus</span>
+                                  </button>
                                 </div>
                               </div>
                             </div>
@@ -576,7 +613,7 @@ export default function AdminJamaahPage() {
             <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Konfirmasi Pembatalan (M6.1 &bull; UI-09)
+                  Konfirmasi Pembatalan
                 </span>
                 <h3 className="text-base font-bold">
                   Batalkan Jamaah &mdash; {batalTarget.no_jamaah}
@@ -637,6 +674,37 @@ export default function AdminJamaahPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {hapusTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70">
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 text-xs shadow-2xl">
+            <h3 className="text-base font-bold text-slate-900">Hapus data jamaah?</h3>
+            <p className="text-slate-600 leading-relaxed">
+              Data <strong>{hapusTarget.nama_lengkap}</strong> ({hapusTarget.no_jamaah}) dan riwayat
+              pembayarannya (total {formatRupiah(hapusTarget.total_dibayar || 0)}) akan dihapus
+              permanen dan tidak bisa dikembalikan. Kalau jamaah hanya batal berangkat, pakai
+              &ldquo;Batalkan Jamaah&rdquo;.
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setHapusTarget(null)}
+                disabled={menghapus}
+                className="px-4 py-2 border border-slate-300 rounded-xl font-medium cursor-pointer"
+              >
+                Kembali
+              </button>
+              <button
+                type="button"
+                onClick={handleHapus}
+                disabled={menghapus}
+                className="bg-rose-700 hover:bg-rose-800 text-white font-bold px-4 py-2 rounded-xl cursor-pointer disabled:opacity-60"
+              >
+                {menghapus ? 'Menghapus...' : 'Hapus Permanen'}
+              </button>
+            </div>
           </div>
         </div>
       )}

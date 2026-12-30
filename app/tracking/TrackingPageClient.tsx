@@ -55,7 +55,7 @@ export default function TrackingPageClient() {
   const runSearch = useCallback(async (rawQuery: string) => {
     const trimmed = rawQuery.trim();
     if (!trimmed) {
-      setErrorMsg('Isi kode pengajuan atau nomor WhatsApp');
+      setErrorMsg('Isi kode pengajuan, nama lengkap, atau nomor WhatsApp');
       setPengajuanData(null);
       return;
     }
@@ -149,13 +149,13 @@ export default function TrackingPageClient() {
         <div className="text-center space-y-2.5 max-w-xl mx-auto">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-900 bg-amber-200/80 border border-amber-300 px-3 py-1 rounded-full uppercase tracking-wider">
             <PackageCheck className="w-3.5 h-3.5" />
-            <span>Pelacakan Pengajuan (UI-14 &bull; M3.3)</span>
+            <span>Pelacakan Pengajuan</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Lacak Pengajuan
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
-            Masukkan kode pengajuan atau nomor WhatsApp yang didaftarkan tanpa perlu login.
+            Masukkan kode pengajuan, nama lengkap, atau nomor WhatsApp yang didaftarkan tanpa perlu login.
           </p>
         </div>
 
@@ -163,7 +163,7 @@ export default function TrackingPageClient() {
         <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
           <form onSubmit={handleSearch} className="space-y-3">
             <label className="block text-xs font-semibold text-slate-700">
-              Kode pengajuan atau nomor WhatsApp
+              Kode pengajuan, nama lengkap, atau nomor WhatsApp
             </label>
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative flex-1">
@@ -172,7 +172,7 @@ export default function TrackingPageClient() {
                   type="text"
                   value={queryInput}
                   onChange={(e) => setQueryInput(e.target.value)}
-                  placeholder="Contoh: DRN-REG-0001 atau 081234567890"
+                  placeholder="DRN-REG-0001, nama lengkap, atau 081234567890"
                   className="w-full text-xs sm:text-sm border border-slate-300 rounded-xl pl-10 pr-4 py-3 bg-slate-50 focus:bg-white focus:outline-blue-800 font-mono"
                 />
               </div>
@@ -185,10 +185,6 @@ export default function TrackingPageClient() {
               </button>
             </div>
           </form>
-
-          <div className="flex flex-wrap items-center justify-end gap-2 text-[11px] text-slate-500 mt-4 pt-3 border-t border-slate-100">
-            <span className="text-slate-400">Halaman baca saja (Read-only)</span>
-          </div>
         </div>
 
         {/* Error Message */}

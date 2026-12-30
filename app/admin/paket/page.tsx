@@ -55,6 +55,29 @@ export default function AdminPaketPage() {
     },
   });
 
+  const [cari, setCari] = useState('');
+  const [filterProgram, setFilterProgram] = useState('all');
+  const [filterAktif, setFilterAktif] = useState('all');
+  const [urutan, setUrutan] = useState('default');
+
+  const kata = cari.trim().toLowerCase();
+  const tampil = packages
+    .filter(
+      (p) =>
+        (filterProgram === 'all' || p.program === filterProgram) &&
+        (filterAktif === 'all' || p.status_aktif === (filterAktif === 'aktif')) &&
+        `${p.kode_paket} ${p.nama_paket} ${p.maskapai} ${p.hotel}`.toLowerCase().includes(kata)
+    )
+    .sort((a, b) => {
+      if (urutan === 'nama') return a.nama_paket.localeCompare(b.nama_paket);
+      if (urutan === 'harga_naik') return Number(a.harga) - Number(b.harga);
+      if (urutan === 'harga_turun') return Number(b.harga) - Number(a.harga);
+      if (urutan === 'durasi') return Number(a.durasi_hari) - Number(b.durasi_hari);
+      return 0;
+    });
+  const kelasPilihan =
+    'w-full border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 focus:bg-white focus:outline-blue-800';
+
   const loadData = useCallback(async () => {
     setLoading(true);
     const [data, adaKolom] = await Promise.all([
@@ -182,9 +205,7 @@ export default function AdminPaketPage() {
   return (
     <AdminShell
       title="Kelola Data Paket"
-      uiCode="UI-07"
-      modulCode="M2.2"
-      subtitle="Tambah, ubah, dan atur status aktif paket yang tampil pada katalog publik (UI-01)."
+      subtitle="Tambah, ubah, dan atur status aktif paket yang tampil pada katalog publik."
       actions={
         <button
           onClick={handleOpenAdd}
@@ -225,6 +246,35 @@ export default function AdminPaketPage() {
         </div>
       )}
 
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs shadow-2xs">
+        <input
+          type="text"
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          placeholder="Cari kode, nama, maskapai, hotel..."
+          aria-label="Cari paket"
+          className={kelasPilihan}
+        />
+        <select value={filterProgram} onChange={(e) => setFilterProgram(e.target.value)} aria-label="Filter program" className={kelasPilihan}>
+          <option value="all">Semua Program</option>
+          <option value="umrah">Umrah</option>
+          <option value="haji_reguler">Haji Reguler</option>
+          <option value="haji_khusus">Haji Khusus</option>
+        </select>
+        <select value={filterAktif} onChange={(e) => setFilterAktif(e.target.value)} aria-label="Filter status" className={kelasPilihan}>
+          <option value="all">Semua Status</option>
+          <option value="aktif">Aktif</option>
+          <option value="nonaktif">Nonaktif</option>
+        </select>
+        <select value={urutan} onChange={(e) => setUrutan(e.target.value)} aria-label="Urutkan paket" className={kelasPilihan}>
+          <option value="default">Urutan: Terlama</option>
+          <option value="nama">Nama A-Z</option>
+          <option value="harga_naik">Harga Termurah</option>
+          <option value="harga_turun">Harga Termahal</option>
+          <option value="durasi">Durasi Terpendek</option>
+        </select>
+      </div>
+
       {/* Tabel Data Paket (Sesuai Gambar 6.2 UI-07 SD v1.1) */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div className="overflow-x-auto">
@@ -254,8 +304,14 @@ export default function AdminPaketPage() {
                     Belum ada data paket. Klik &ldquo;+ Tambah Paket&rdquo; untuk membuat paket baru.
                   </td>
                 </tr>
+              ) : tampil.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="py-10 text-center text-slate-500">
+                    Tidak ada paket yang cocok dengan filter.
+                  </td>
+                </tr>
               ) : (
-                packages.map((pkg) => (
+                tampil.map((pkg) => (
                   <tr
                     key={pkg.id_paket}
                     className="hover:bg-slate-50/80 transition-colors"
@@ -345,9 +401,9 @@ export default function AdminPaketPage() {
         </div>
         <div className="bg-slate-50 px-4 py-3 border-t border-slate-200 text-[11px] text-slate-500 flex items-center justify-between">
           <span>
-            Penonaktifan paket dilakukan dengan mengubah kolom <strong>Aktif</strong> menjadi &ldquo;Tidak&rdquo; agar riwayat keberangkatan tetap utuh (SD Bab 4.2 M2.2).
+            Penonaktifan paket dilakukan dengan mengubah kolom <strong>Aktif</strong> menjadi &ldquo;Tidak&rdquo; agar riwayat keberangkatan tetap utuh.
           </span>
-          <span className="font-mono">Total: {packages.length} paket</span>
+          <span className="font-mono">Total: {tampil.length} dari {packages.length} paket</span>
         </div>
       </div>
 
@@ -358,7 +414,7 @@ export default function AdminPaketPage() {
             <div className="sticky top-0 bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Formulir Paket (M2.2 &bull; UI-07)
+                  Formulir Paket
                 </span>
                 <h3 className="text-base font-bold">
                   {form.id_paket ? `Ubah Paket: ${form.kode_paket}` : 'Tambah Paket Baru'}
@@ -498,15 +554,16 @@ export default function AdminPaketPage() {
                 <label className="block text-[11px] font-semibold text-slate-700 mb-1">
                   Nama / Klasifikasi Hotel <span className="text-rose-500">*</span>
                 </label>
-                <input
-                  type="text"
+                <textarea
                   required
+                  rows={3}
                   maxLength={150}
                   value={form.hotel}
                   onChange={(e) => setForm({ ...form, hotel: e.target.value })}
-                  placeholder="Mis. Makkah: Pullman Zamzam (Bintang 5) | Madinah: Al Aqeeq"
+                  placeholder={'Makkah: Pullman Zamzam (*5)\nMadinah: Al Aqeeq (*5)'}
                   className="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs bg-slate-50 focus:bg-white focus:outline-blue-800"
                 />
+                <span className="text-[11px] text-slate-500">Tekan Enter untuk pindah baris.</span>
               </div>
 
               <div>
@@ -528,7 +585,7 @@ export default function AdminPaketPage() {
                     Tampilkan di Katalog Publik (status_aktif)
                   </div>
                   <div className="text-[11px] text-slate-500">
-                    Jika dicentang, paket akan tampil pada beranda calon jemaah (UI-01).
+                    Jika dicentang, paket akan tampil pada beranda calon jemaah.
                   </div>
                 </div>
                 <input
@@ -547,7 +604,7 @@ export default function AdminPaketPage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-semibold text-slate-900">
-                        Sekaligus Buat Jadwal Keberangkatan Awal (M7.1)
+                        Sekaligus Buat Jadwal Keberangkatan Awal
                       </div>
                       <div className="text-[11px] text-slate-500">
                         Agar paket baru langsung tampil di menu Jadwal &amp; bisa dikelompokkan jamaah.

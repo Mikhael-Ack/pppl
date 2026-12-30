@@ -44,7 +44,7 @@ export default function AdminPembayaranPage() {
   const [riwayatList, setRiwayatList] = useState<PembayaranItem[]>([]);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
-  // Form Catat Pembayaran (M8.1)
+  // Form Catat Pembayaran
   const todayStr = new Date().toISOString().slice(0, 10);
   const [tglBayar, setTglBayar] = useState<string>(todayStr);
   const [jumlahBayar, setJumlahBayar] = useState<string>('');
@@ -184,8 +184,6 @@ export default function AdminPembayaranPage() {
             ? `${detailJamaah.no_jamaah} – ${detailJamaah.nama_lengkap}`
             : 'Detail Pembayaran Jamaah'
         }
-        uiCode="UI-11"
-        modulCode="M6.2, M8.1, M8.2"
         subtitle="Rincian biaya paket, total pembayaran masuk, sisa tagihan, riwayat cicilan, dan pencatatan pembayaran baru."
         actions={
           <div className="flex items-center gap-2">
@@ -194,14 +192,14 @@ export default function AdminPembayaranPage() {
               className="inline-flex items-center gap-1.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Pantau Pembayaran (UI-13)</span>
+              <span>Pantau Pembayaran</span>
             </button>
             <Link
               href="/admin/jamaah"
               className="inline-flex items-center gap-1.5 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition-colors"
             >
               <User className="w-3.5 h-3.5" />
-              <span>Data Jamaah (UI-09)</span>
+              <span>Data Jamaah</span>
             </Link>
           </div>
         }
@@ -378,7 +376,7 @@ export default function AdminPembayaranPage() {
                 <div className="flex items-center gap-2">
                   <PlusCircle className="w-4 h-4 text-blue-800" />
                   <h3 className="text-sm font-bold text-slate-900">
-                    Catat Pembayaran (M8.1)
+                    Catat Pembayaran
                   </h3>
                 </div>
                 {(detailJamaah.sisa_pembayaran ?? 0) > 0 && (
@@ -397,7 +395,7 @@ export default function AdminPembayaranPage() {
               {detailJamaah.status_jamaah === 'batal' && (
                 <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
                   <strong>Perhatian:</strong> Jamaah ini berstatus{' '}
-                  <strong>Batal</strong>. Sesuai aturan M8.1 SD, pencatatan
+                  <strong>Batal</strong>. Pencatatan
                   pembayaran baru untuk jamaah berstatus batal akan ditolak.
                 </div>
               )}
@@ -541,8 +539,6 @@ export default function AdminPembayaranPage() {
   return (
     <AdminShell
       title="Pemantauan Pembayaran"
-      uiCode="UI-13"
-      modulCode="M8.2"
       subtitle="Pantau total biaya, jumlah dibayar, sisa pembayaran, status pelunasan, dan reminder tenggat pembayaran jamaah."
     >
       {/* Panel Reminder Tenggat Pembayaran (DP H-30, Pelunasan H-14 sebelum keberangkatan) */}
@@ -667,10 +663,6 @@ export default function AdminPembayaranPage() {
             </select>
           </div>
         </div>
-
-        <div className="text-slate-500 font-mono text-[11px]">
-          Menampilkan {filteredList.length} jamaah
-        </div>
       </div>
 
       {/* Tabel Pemantauan Pembayaran (Sesuai Gambar 6.2 UI-13 SD v1.1) */}
@@ -758,7 +750,7 @@ export default function AdminPembayaranPage() {
                         className="inline-flex items-center gap-1 bg-[#1E3AB0] hover:bg-[#2949cf] text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
                       >
                         <CreditCard className="w-3.5 h-3.5" />
-                        <span>Detail (UI-11)</span>
+                        <span>Detail</span>
                       </button>
                     </td>
                   </tr>
@@ -766,9 +758,6 @@ export default function AdminPembayaranPage() {
               )}
             </tbody>
           </table>
-        </div>
-        <div className="bg-slate-50 px-4 py-3 border-t border-slate-200 text-[11px] text-slate-500">
-          Sisa pembayaran dan status lunas dihitung secara dinamis dari <strong>total_biaya</strong> dikurangi jumlah seluruh pembayaran jamaah (Bab 5.2 SD). Klik baris untuk melihat riwayat atau mencatat pembayaran baru (UI-11).
         </div>
       </div>
     </AdminShell>

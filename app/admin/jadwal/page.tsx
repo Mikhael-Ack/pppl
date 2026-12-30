@@ -1,5 +1,6 @@
 'use client';
 
+import { labelStatus } from '@/utils/formatters';
 import { useState, useEffect, useCallback } from 'react';
 import AdminShell from '@/components/AdminShell';
 import {
@@ -223,9 +224,7 @@ export default function AdminJadwalPage() {
   return (
     <AdminShell
       title="Jadwal & Jamaah per Keberangkatan"
-      uiCode="UI-12"
-      modulCode="M7.1, M7.2"
-      subtitle="Kelola jadwal & kuota keberangkatan (M7.1) serta kelompokkan jamaah per periode keberangkatan (M7.2)."
+      subtitle="Kelola jadwal & kuota keberangkatan serta kelompokkan jamaah per periode keberangkatan."
       actions={
         <button
           onClick={handleOpenAdd}
@@ -296,7 +295,7 @@ export default function AdminJadwalPage() {
           }`}
         >
           <Calendar className="w-3.5 h-3.5" />
-          <span>Jadwal &amp; Kuota (M7.1)</span>
+          <span>Jadwal &amp; Kuota</span>
         </button>
         <button
           onClick={() => setActiveTab('kelompok')}
@@ -307,7 +306,7 @@ export default function AdminJadwalPage() {
           }`}
         >
           <Users className="w-3.5 h-3.5" />
-          <span>Jamaah per Keberangkatan (M7.2)</span>
+          <span>Jamaah per Keberangkatan</span>
         </button>
         <button
           onClick={() => setActiveTab('kalender')}
@@ -419,7 +418,7 @@ export default function AdminJadwalPage() {
             </table>
           </div>
           <div className="bg-slate-50 px-4 py-3 border-t border-slate-200 text-[11px] text-slate-500">
-            Aturan M7.1: Untuk program Umrah, bulan dan tanggal berangkat wajib diisi. Untuk program Haji, tahun alokasi kuota wajib diisi (bulan &amp; tanggal boleh kosong). Kuota tidak boleh kurang dari jumlah jamaah aktif.
+            Untuk program Umrah, bulan dan tanggal berangkat wajib diisi. Untuk program Haji, tahun alokasi kuota wajib diisi (bulan &amp; tanggal boleh kosong). Kuota tidak boleh kurang dari jumlah jamaah aktif.
           </div>
         </div>
       )}
@@ -541,8 +540,8 @@ export default function AdminJadwalPage() {
                               {j.no_hp}
                             </td>
                             <td className="py-2.5 px-3 text-[11px] text-slate-600">
-                              Paspor: <strong>{j.status_paspor || 'menunggu_berkas'}</strong> &bull; Visa:{' '}
-                              <strong>{j.status_visa || 'belum_diajukan'}</strong>
+                              Paspor: <strong>{labelStatus(j.status_paspor || 'menunggu_berkas')}</strong> &bull; Visa:{' '}
+                              <strong>{labelStatus(j.status_visa || 'belum_diajukan')}</strong>
                             </td>
                             <td className="py-2.5 px-3 text-right">
                               <button
@@ -754,7 +753,7 @@ export default function AdminJadwalPage() {
             <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Formulir Jadwal Keberangkatan (M7.1 &bull; UI-12)
+                  Formulir Jadwal Keberangkatan
                 </span>
                 <h3 className="text-base font-bold">
                   {form.id_keberangkatan ? 'Ubah Jadwal Keberangkatan' : 'Tambah Jadwal Baru'}
@@ -943,7 +942,7 @@ export default function AdminJadwalPage() {
             <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Pindahkan Keberangkatan (M7.2)
+                  Pindahkan Keberangkatan
                 </span>
                 <h3 className="text-base font-bold">
                   {moveModal.no_jamaah} &mdash; {moveModal.nama_lengkap}

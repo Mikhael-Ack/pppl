@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     if (cosmosKey) {
       try {
         const rag = await buildSafeRAGContext();
-        const systemPrompt = `Anda adalah Asisten AI resmi Yayasan Darunnisa (PT Darunnisa Wisata Barokah) — Modul M5.1.
+        const systemPrompt = `Anda adalah Asisten AI resmi Yayasan Darunnisa (PT Darunnisa Wisata Barokah).
 Jawab pertanyaan calon jamaah HANYA berdasarkan konteks resmi di bawah ini (katalog paket, jadwal, kebijakan pembayaran, kontak kantor, dan ringkasan agregat historis tanpa identitas pribadi).
 
 ATURAN KETAT (SD v1.1 & ATP NF-07/NF-08):

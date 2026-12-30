@@ -87,7 +87,7 @@ export default function MLMatcher({
     >
       <div className="max-w-2xl space-y-1">
         <span className="text-xs font-semibold text-blue-800 uppercase tracking-wider block">
-          Rekomendasi Paket AI (UI-04 &bull; Modul M4.1)
+          Rekomendasi Paket AI
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
           Pencocok Paket Sesuai Kebutuhan

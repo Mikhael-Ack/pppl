@@ -26,8 +26,6 @@ import FontSizeControl from './FontSizeControl';
 
 interface AdminShellProps {
   title: string;
-  uiCode: string;
-  modulCode: string;
   subtitle?: string;
   actions?: React.ReactNode;
   children: React.ReactNode;
@@ -37,45 +35,37 @@ const NAV_ITEMS = [
   {
     label: 'Paket',
     href: '/admin/paket',
-    ui: 'UI-07',
     icon: Package,
   },
   {
     label: 'Pengajuan',
     href: '/admin/pengajuan',
-    ui: 'UI-08',
     icon: ClipboardList,
   },
   {
     label: 'Jamaah',
     href: '/admin/jamaah',
-    ui: 'UI-09 / UI-10',
     icon: Users,
   },
   {
     label: 'Pembayaran',
     href: '/admin/pembayaran',
-    ui: 'UI-13 / UI-11',
     icon: CreditCard,
   },
   {
     label: 'Jadwal',
     href: '/admin/jadwal',
-    ui: 'UI-12',
     icon: Calendar,
   },
   {
     label: 'Log Admin',
     href: '/admin/log',
-    ui: 'LOG',
     icon: History,
   },
 ];
 
 export default function AdminShell({
   title,
-  uiCode,
-  modulCode,
   subtitle,
   actions,
   children,
@@ -174,15 +164,6 @@ export default function AdminShell({
                     <Icon className="w-4 h-4 shrink-0" />
                     <span>{item.label}</span>
                   </div>
-                  <span
-                    className={`hidden md:inline text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                      isActive
-                        ? 'bg-amber-500/30 text-slate-950 font-bold'
-                        : 'text-blue-300/70 bg-[#14287a]/60'
-                    }`}
-                  >
-                    {item.ui}
-                  </span>
                 </Link>
               );
             })}
@@ -222,11 +203,6 @@ export default function AdminShell({
         {/* Top Header */}
         <header className="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-blue-900 bg-amber-200/80 border border-amber-300 px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
-              <span>{uiCode}</span>
-              <span>&bull;</span>
-              <span>Modul {modulCode}</span>
-            </div>
             <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
               {title}
             </h1>
@@ -234,7 +210,7 @@ export default function AdminShell({
               <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
             )}
           </div>
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap sm:justify-end sm:ml-auto sm:shrink-0">
             <FontSizeControl variant="light" />
             <button
               onClick={() => setManualOpen(true)}
@@ -260,7 +236,7 @@ export default function AdminShell({
             <div className="bg-[#1E3AB0] text-white p-5 border-b border-[#2d4fd6] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300 block">
-                  Dokumentasi Operasional (NF-04 &bull; TC-31)
+                  Dokumentasi Operasional
                 </span>
                 <h3 className="text-base font-bold">
                   Panduan Pengguna (User Manual) &amp; SOP Staf Darunnisa
@@ -275,22 +251,22 @@ export default function AdminShell({
             </div>
             <div className="p-5 overflow-y-auto space-y-4 text-slate-700 leading-relaxed">
               <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
-                <strong>Kebijakan Keamanan &amp; Privasi (NF-02):</strong> Berkas fisik sensitif (KTP asli, Paspor, Buku Nikah) diserahkan dan diverifikasi secara manual di kantor Yayasan Darunnisa. Sistem ini hanya mencatat status checklist administrasi tanpa unggah file dokumen sensitif.
+                <strong>Kebijakan Keamanan &amp; Privasi:</strong> Berkas fisik sensitif (KTP asli, Paspor, Buku Nikah) diserahkan dan diverifikasi secara manual di kantor Yayasan Darunnisa. Sistem ini hanya mencatat status checklist administrasi tanpa unggah file dokumen sensitif.
               </div>
               <div className="space-y-2">
-                <h4 className="font-bold text-slate-900">1. Kelola Paket &amp; Jadwal Keberangkatan (UI-07 &amp; UI-12)</h4>
+                <h4 className="font-bold text-slate-900">1. Kelola Paket &amp; Jadwal Keberangkatan</h4>
                 <p>
                   Tambahkan atau ubah paket Umrah, Haji Reguler, dan Haji Khusus di menu <strong>Paket</strong>. Buka angkatan keberangkatan di menu <strong>Jadwal</strong> (program Umrah wajib mengisi bulan &amp; tanggal berangkat; program Haji cukup tahun alokasi kuota). Gunakan tab <strong>Jamaah per Keberangkatan</strong> untuk mengelompokkan dan memindahkan jamaah antarkloter.
                 </p>
               </div>
               <div className="space-y-2">
-                <h4 className="font-bold text-slate-900">2. Verifikasi Pengajuan &amp; Pendaftaran Jamaah (UI-08, UI-09, UI-10)</h4>
+                <h4 className="font-bold text-slate-900">2. Verifikasi Pengajuan &amp; Pendaftaran Jamaah</h4>
                 <p>
-                  Periksa calon jamaah yang mendaftar dari website di menu <strong>Pengajuan</strong>. Ubah status ke <em>Dihubungi</em> setelah tindak lanjut WhatsApp, atau klik <strong>Daftarkan</strong> untuk mengonversi pengajuan menjadi jamaah resmi di <strong>UI-10</strong> (status pengajuan otomatis berubah menjadi <em>Diproses</em> dan nomor induk <code>JM2026xxxx</code> diterbitkan).
+                  Periksa calon jamaah yang mendaftar dari website di menu <strong>Pengajuan</strong>. Ubah status ke <em>Dihubungi</em> setelah tindak lanjut WhatsApp, atau klik <strong>Daftarkan</strong> untuk mengonversi pengajuan menjadi jamaah resmi (status pengajuan otomatis berubah menjadi <em>Diproses</em> dan nomor induk <code>JM2026xxxx</code> diterbitkan).
                 </p>
               </div>
               <div className="space-y-2">
-                <h4 className="font-bold text-slate-900">3. Pencatatan &amp; Pemantauan Pembayaran (UI-11 &amp; UI-13)</h4>
+                <h4 className="font-bold text-slate-900">3. Pencatatan &amp; Pemantauan Pembayaran</h4>
                 <p>
                   Pantau tagihan seluruh jamaah di menu <strong>Pembayaran</strong>. Klik <strong>Detail / Bayar</strong> untuk mencatat pembayaran tunai atau transfer antarbank. Sistem otomatis menghitung ulang sisa tagihan dan memperbarui status menjadi <em>Lunas</em> atau <em>Belum lunas</em> di basis data terpusat (Cloud Supabase).
                 </p>
@@ -298,7 +274,7 @@ export default function AdminShell({
             </div>
             <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
               <span className="text-[11px] text-slate-500 font-mono">
-                Berkas lengkap: docs/USER_MANUAL.md (v1.1)
+                Berkas lengkap: docs/USER_MANUAL.md
               </span>
               <button
                 onClick={() => setManualOpen(false)}

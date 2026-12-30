@@ -194,8 +194,6 @@ export default function AdminJamaahFormPage() {
           ? `Ubah Data Jamaah — ${editNoJamaah}`
           : 'Tambah / Ubah Jamaah'
       }
-      uiCode="UI-10"
-      modulCode="M6.1"
       subtitle="Mencatat jamaah baru secara terstruktur atau memperbarui data diri & checklist administrasi jamaah."
       actions={
         <Link
@@ -492,7 +490,7 @@ export default function AdminJamaahFormPage() {
           <div className="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
             <div>
               <h4 className="font-bold text-blue-950 text-xs">
-                Checklist Tahapan Administrasi (M6.1)
+                Checklist Tahapan Administrasi
               </h4>
               <p className="text-[11px] text-slate-600">
                 Berkas KTP dan paspor tidak diunggah ke sistem; dokumen fisik
@@ -514,12 +512,12 @@ export default function AdminJamaahFormPage() {
                         e.target.value as SaveJamaahInput['status_paspor'],
                     })
                   }
-                  className="w-full border border-slate-300 rounded-lg p-2 bg-white focus:outline-blue-800 font-mono text-xs"
+                  className="w-full border border-slate-300 rounded-lg p-2 bg-white focus:outline-blue-800 text-xs"
                 >
-                  <option value="menunggu_berkas">menunggu_berkas</option>
-                  <option value="verifikasi_kantor">verifikasi_kantor</option>
-                  <option value="rekom_kemenag">rekom_kemenag</option>
-                  <option value="selesai">selesai</option>
+                  <option value="menunggu_berkas">Menunggu berkas</option>
+                  <option value="verifikasi_kantor">Verifikasi kantor</option>
+                  <option value="rekom_kemenag">Rekom Kemenag</option>
+                  <option value="selesai">Selesai</option>
                 </select>
               </div>
 
@@ -536,11 +534,11 @@ export default function AdminJamaahFormPage() {
                         e.target.value as SaveJamaahInput['status_visa'],
                     })
                   }
-                  className="w-full border border-slate-300 rounded-lg p-2 bg-white focus:outline-blue-800 font-mono text-xs"
+                  className="w-full border border-slate-300 rounded-lg p-2 bg-white focus:outline-blue-800 text-xs"
                 >
-                  <option value="belum_diajukan">belum_diajukan</option>
-                  <option value="proses_mofa">proses_mofa</option>
-                  <option value="visa_terbit">visa_terbit</option>
+                  <option value="belum_diajukan">Belum diajukan</option>
+                  <option value="proses_mofa">Proses MOFA</option>
+                  <option value="visa_terbit">Visa terbit</option>
                 </select>
               </div>
 
@@ -557,11 +555,11 @@ export default function AdminJamaahFormPage() {
                         e.target.value as SaveJamaahInput['status_manasik'],
                     })
                   }
-                  className="w-full border border-slate-300 rounded-lg p-2 bg-white focus:outline-blue-800 font-mono text-xs"
+                  className="w-full border border-slate-300 rounded-lg p-2 bg-white focus:outline-blue-800 text-xs"
                 >
-                  <option value="belum_manasik">belum_manasik</option>
-                  <option value="terjadwal">terjadwal</option>
-                  <option value="sudah_manasik">sudah_manasik</option>
+                  <option value="belum_manasik">Belum manasik</option>
+                  <option value="terjadwal">Terjadwal</option>
+                  <option value="sudah_manasik">Sudah manasik</option>
                 </select>
               </div>
             </div>
