@@ -201,8 +201,8 @@ export default function AdminShell({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 md:ml-60">
         {/* Top Header */}
-        <header className="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+        <header className="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 lg:gap-10">
+          <div className="min-w-0 max-w-xl">
             <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
               {title}
             </h1>

@@ -224,7 +224,7 @@ export default function AdminJadwalPage() {
   return (
     <AdminShell
       title="Jadwal & Jamaah per Keberangkatan"
-      subtitle="Kelola jadwal & kuota keberangkatan serta kelompokkan jamaah per periode keberangkatan."
+      subtitle="Atur jadwal, kuota kursi, dan pembagian kelompok keberangkatan."
       actions={
         <button
           onClick={handleOpenAdd}

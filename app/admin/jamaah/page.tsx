@@ -186,7 +186,7 @@ export default function AdminJamaahPage() {
   return (
     <AdminShell
       title="Data Jamaah"
-      subtitle="Cari, lihat detail data diri & checklist administrasi (paspor, visa, manasik), ubah data, batalkan, atau hapus jamaah."
+      subtitle="Kelola data jamaah serta kelengkapan dan status administrasi."
       actions={
         <Link
           href="/admin/jamaah/form"

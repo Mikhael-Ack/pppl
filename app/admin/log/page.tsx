@@ -138,7 +138,7 @@ export default function AdminLogPage() {
   return (
     <AdminShell
       title="Log Aktivitas & Akun Admin"
-      subtitle="Pantau rekam jejak aktivitas setiap staf operasional dan kelola akun admin agar setiap aksi tercatat berdasarkan identitas staf masing-masing."
+      subtitle="Pantau riwayat aktivitas staf dan kelola akses akun admin."
       actions={
         <div className="flex items-center gap-2">
           <button

@@ -137,7 +137,7 @@ export default function AdminPengajuanPage() {
   return (
     <AdminShell
       title="Pengajuan Masuk"
-      subtitle="Kelola pengajuan pendaftaran daring, perbarui status komunikasi, catat alasan penolakan, atau teruskan menjadi data jamaah."
+      subtitle="Kelola pengajuan pendaftaran daring, perbarui status pendaftaran, dan teruskan menjadi data jamaah."
     >
       {toastMsg && (
         <div className="bg-blue-950 text-amber-300 border border-blue-800 rounded-xl p-3.5 text-xs flex items-center justify-between shadow-sm">

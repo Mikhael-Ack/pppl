@@ -539,7 +539,7 @@ export default function AdminPembayaranPage() {
   return (
     <AdminShell
       title="Pemantauan Pembayaran"
-      subtitle="Pantau total biaya, jumlah dibayar, sisa pembayaran, status pelunasan, dan reminder tenggat pembayaran jamaah."
+      subtitle="Pantau rincian biaya, sisa pembayaran, dan status pelunasan jamaah."
     >
       {/* Panel Reminder Tenggat Pembayaran (DP H-30, Pelunasan H-14 sebelum keberangkatan) */}
       {!loadingList && reminderList.length > 0 && (
