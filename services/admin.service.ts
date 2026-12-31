@@ -266,6 +266,21 @@ export function clearAdminSession(): void {
   localStorage.removeItem(ADMIN_STORAGE_KEY);
 }
 
+/** Samakan data sesi tersimpan dengan database, supaya ganti nama langsung terlihat tanpa login ulang. */
+export async function refreshAdminSession(): Promise<AdminUser | null> {
+  const session = getAdminSession();
+  if (!session) return null;
+  const { data } = await supabase
+    .from('admin')
+    .select('id_admin, username, nama_lengkap')
+    .eq('id_admin', session.id_admin)
+    .maybeSingle();
+  // Sesi bisa saja sudah keluar atau ganti akun selama menunggu database
+  if (!data || getAdminSession()?.id_admin !== session.id_admin) return null;
+  setAdminSession(data as AdminUser);
+  return data as AdminUser;
+}
+
 /**
  * M1.1 Login Admin (UI-06)
  * Sesuai Pseudocode Bab 4.2 SD v1.1:

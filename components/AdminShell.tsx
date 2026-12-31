@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   getAdminSession,
   clearAdminSession,
+  refreshAdminSession,
   AdminUser,
 } from '@/services/admin.service';
 import {
@@ -83,6 +84,9 @@ export default function AdminShell({
     } else {
       setAdmin(session);
       setChecked(true);
+      refreshAdminSession().then((terbaru) => {
+        if (terbaru) setAdmin(terbaru);
+      });
     }
   }, [router]);
 
